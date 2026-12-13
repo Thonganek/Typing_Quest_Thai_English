@@ -1170,6 +1170,56 @@
     .orbitDrillHead>div small,.orbitDrillHead>span{font-size:10px}
   }
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}.ironRepulsorFx{opacity:.7;transform:scale(.8)}}
+
+  /* English study: vocabulary tests ป.3–ป.6 and topic lessons */
+  #lessonReader{position:absolute;inset:0;z-index:56;display:none;place-items:center;padding:16px;background:rgba(1,8,16,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+  .lessonReaderModal{display:flex;flex-direction:column;width:min(980px,97vw)}
+  .lessonReaderModal .libraryHead p{color:#9fd8e6;font-size:14px;font-weight:800}
+  .lessonReaderModal .lessonReaderBody{flex:1;height:auto;min-height:0;font-size:15px;line-height:1.7;color:#dceef4}
+  .lessonReaderFoot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 24px 16px;border-top:1px solid rgba(102,226,255,.14)}
+  .lessonReaderFoot .quizNext{min-width:200px}
+  .lessonSummary{margin:0 0 16px;padding:13px 16px;border-left:3px solid #69eaff;border-radius:10px;background:rgba(105,234,255,.08);font-size:16px;font-weight:700;color:#f3fbff}
+  .lessonSection{margin:0 0 16px;padding:15px 17px;border:1px solid rgba(102,226,255,.14);border-radius:16px;background:rgba(255,255,255,.035)}
+  .lessonSection h3{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:18px;color:#fff}
+  .lessonSection h3>.lessonNum{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border-radius:9px;background:linear-gradient(135deg,#57e7ff,#76ffc1);color:#06151e;font:900 12px/1 ui-monospace,Consolas,monospace}
+  .lessonSection p{margin:0 0 8px}
+  .lessonTableWrap{overflow-x:auto;margin:10px 0}
+  .lessonTable{width:100%;border-collapse:collapse;font-size:14px}
+  .lessonTable th,.lessonTable td{padding:7px 10px;border:1px solid rgba(102,226,255,.18);text-align:left;vertical-align:top}
+  .lessonTable th{background:rgba(87,231,255,.14);color:#bff6ff}
+  .lessonExamples{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+  .lessonExamples li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4px 14px;padding:8px 12px;border-radius:10px;background:rgba(118,255,193,.07)}
+  .lessonExamples li b{color:#9dffd2;font-weight:800}.lessonExamples li span{color:#b7cfd8}
+  .lessonMistakes ul,.lessonTips ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+  .lessonMistakes li{display:grid;gap:2px;padding:9px 12px;border-radius:10px;background:rgba(255,99,132,.07)}
+  .lessonMistakes s{color:#ff9db1}.lessonMistakes b{color:#9dffd2}.lessonMistakes span{color:#b7cfd8;font-size:14px}
+  .lessonTips li{padding:9px 12px 9px 34px;border-radius:10px;background:rgba(255,206,92,.08);position:relative}
+  .lessonTips li::before{content:'★';position:absolute;left:12px;color:#ffd15c}
+  .lessonNote{margin:4px 0 0;color:#7fa3b0;font-size:12px}
+  @media(max-width:600px){.lessonExamples li{grid-template-columns:1fr}.lessonReaderFoot{padding:10px 12px}.lessonReaderFoot .quizNext{min-width:0;flex:1}.lessonReaderModal .lessonReaderBody{font-size:14px}}
+
+  #englishLessonField .quizSetupGrid,#englishLessonField .quizOptionGroup{min-height:0}
+  #englishLessonField .lessonTopicGroup{display:flex;flex-direction:column;min-height:0}
+  #englishLessonField .lessonTopicGrid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));align-content:start;gap:7px;width:100%;height:100%;min-height:0;overflow-y:auto;padding:2px 6px 8px 2px;scrollbar-width:thin;scrollbar-color:rgba(94,225,255,.4) transparent}
+  #englishLessonField .lessonGroupHead{grid-column:1/-1;margin:8px 0 0;color:#69eaff;font:900 11px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.08em}
+  #englishLessonField .lessonGroupHead:first-child{margin-top:0}
+  #englishLessonField .lessonTopicGrid .choiceBtn{display:grid!important;grid-template-columns:42px minmax(0,1fr);align-items:center;gap:9px;min-height:58px!important;padding:8px 10px!important;text-align:left;transform:none!important;opacity:1!important}
+  #englishLessonField .lessonTopicGrid .choiceBtn .choiceIcon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:rgba(87,231,255,.12);color:#9ff3ff;font:900 12px/1 ui-monospace,Consolas,monospace;overflow:hidden}
+  #englishLessonField .lessonTopicGrid .choiceBtn b{display:block;font-size:13px!important;line-height:1.25;white-space:normal}
+  #englishLessonField .lessonTopicGrid .choiceBtn small{display:block;font-size:10px!important;line-height:1.25;white-space:normal;opacity:.8}
+  #englishLessonField .lessonTopicGrid .choiceBtn::after{display:none!important}
+  #englishLessonField .lessonStartGroup{display:flex;flex-direction:column;justify-content:center;gap:12px}
+  .lessonBrief{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px 14px;align-items:start;padding:16px;border:1px solid rgba(102,226,255,.22);border-radius:18px;background:linear-gradient(145deg,rgba(41,205,238,.14),rgba(76,251,191,.05))}
+  .lessonBriefIcon{display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#57e7ff,#76ffc1);color:#06151e;font:900 16px/1 ui-monospace,Consolas,monospace}
+  .lessonBrief small{color:#69eaff;font-size:11px;font-weight:900;letter-spacing:.04em}
+  .lessonBrief h3{margin:3px 0 5px;font-size:18px;line-height:1.3;color:#fff}
+  .lessonBrief p{margin:0;color:#b7cfd8;font-size:13px;line-height:1.55}
+  .lessonReadBtn{grid-column:1/-1;min-height:46px;border:1px solid rgba(255,209,92,.55);border-radius:12px;background:rgba(255,209,92,.13);color:#ffe39c;font-size:14px;font-weight:900;cursor:pointer}
+  .lessonReadBtn:hover,.lessonReadBtn:focus-visible{background:rgba(255,209,92,.24);color:#fff}
+  #englishLessonField .lessonCountGrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;height:auto!important}
+  #englishLessonField .lessonCountGrid .choiceBtn{min-height:56px!important;transform:none!important;opacity:1!important}
+  #englishLessonField .lessonCountGrid .choiceBtn::after{display:none!important}
+  @media(max-width:600px){#englishLessonField .lessonTopicGrid{grid-template-columns:1fr}.lessonBrief{grid-template-columns:48px minmax(0,1fr);padding:12px}.lessonBriefIcon{width:48px;height:48px;font-size:13px}.lessonBrief h3{font-size:15px}}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
 </head>
@@ -1342,7 +1392,7 @@
           <div class="readyLight"><i></i> AI พร้อมปฏิบัติการ</div>
         </div>
         <div class="chips">
-          <span class="chip">5,000 ENGLISH QUESTIONS</span><span class="chip">1,500 WORDS</span><span class="chip">500 CONVERSATIONS</span><span class="chip">3,600 TENSE SENTENCES</span>
+          <span class="chip">5,000 ENGLISH QUESTIONS</span><span class="chip">VOCAB TESTS P.3–P.6</span><span class="chip">ENGLISH LESSONS</span><span class="chip">ASMOPSS MATH</span><span class="chip">1,500 WORDS</span><span class="chip">500 CONVERSATIONS</span><span class="chip">3,600 TENSE SENTENCES</span>
           <span class="chip">PALM POWER</span><span class="chip">VOICE SCORE</span>
         </div>
 
@@ -1383,8 +1433,8 @@
           </div>
           <div class="mainOrbitCore" aria-hidden="true"><span>AION CORE</span><b id="mainOrbitTitle">เลือกภารกิจ</b><small id="mainOrbitHint">เลื่อนเมาส์เพื่อสแกน · คลิกเพื่อเข้าสู่ระบบ</small></div>
           <i class="mainOrbitTrack trackOne" aria-hidden="true"></i><i class="mainOrbitTrack trackTwo" aria-hidden="true"></i>
-          <button type="button" class="mainModeBtn active" id="mainMenuEnglish" data-main-menu="english" role="tab" aria-selected="true" aria-controls="englishQuizField"><span class="mainModeIcon">EN</span><span><b>ภาษาอังกฤษ</b><small>ข้อสอบภาษาอังกฤษล้วน · 5,000 ข้อ</small></span></button>
-          <button type="button" class="mainModeBtn" id="mainMenuMath" data-main-menu="math" role="tab" aria-selected="false" aria-controls="mathQuizField"><span class="mainModeIcon">Σ</span><span><b>คณิตศาสตร์</b><small>ป.3–ม.3 · 3,500 ข้อ</small></span></button>
+          <button type="button" class="mainModeBtn active" id="mainMenuEnglish" data-main-menu="english" role="tab" aria-selected="true" aria-controls="englishQuizField"><span class="mainModeIcon">EN</span><span><b>ภาษาอังกฤษ</b><small>ข้อสอบ · ศัพท์ ป.3–ป.6 · บทเรียนรายเรื่อง</small></span></button>
+          <button type="button" class="mainModeBtn" id="mainMenuMath" data-main-menu="math" role="tab" aria-selected="false" aria-controls="mathQuizField"><span class="mainModeIcon">Σ</span><span><b>คณิตศาสตร์</b><small>ป.3–ม.3 · 3,500 ข้อ · ASMOPSS</small></span></button>
           <button type="button" class="mainModeBtn" id="mainMenuTyping" data-main-menu="typing" role="tab" aria-selected="false" aria-controls="settingsPanelContent"><span class="mainModeIcon">⌨</span><span><b>ฝึกพิมพ์</b><small>คำศัพท์ · บทสนทนา · 12 Tenses</small></span></button>
           <button type="button" class="mainModeBtn" id="mainMenuPower" data-main-menu="power" role="tab" aria-selected="false" aria-controls="settingsPanelTheme"><span class="mainModeIcon">◇</span><span><b>ชุดพลัง</b><small>เลือกฮีโร่และพลัง AR</small></span></button>
         </nav>
@@ -1412,6 +1462,8 @@
               <label class="contentActivityLabel" id="contentTypeLabel"><span>MODE</span> <span id="practiceModesTitle">เลือกประเภทการฝึกพิมพ์</span></label>
               <div class="choiceGrid contentModeGrid" data-select="contentType" role="group" aria-labelledby="contentTypeLabel">
                 <button type="button" class="choiceBtn active" data-subject="english" data-value="english_quiz" aria-pressed="true"><span class="choiceIcon">?</span><span><b>ข้อสอบอังกฤษ</b><small>10 ชุด · 5,000 ข้อ</small></span></button>
+                <button type="button" class="choiceBtn" data-subject="english" data-value="english_vocab" aria-pressed="false"><span class="choiceIcon">ABC</span><span><b>ศัพท์ ป.3–ป.6</b><small id="vocabModeHint">แบบทดสอบคำศัพท์ · 40–80 ข้อ</small></span></button>
+                <button type="button" class="choiceBtn" data-subject="english" data-value="english_lessons" aria-pressed="false"><span class="choiceIcon">📖</span><span><b>บทเรียน</b><small id="lessonModeHint">เรียนทีละเรื่อง · เรื่องละ 60 ข้อ</small></span></button>
                 <button type="button" class="choiceBtn" data-subject="english" data-value="words" aria-pressed="false"><span class="choiceIcon">Aa</span><span><b>ฝึกคำศัพท์</b><small>1,500 คำ</small></span></button>
                 <button type="button" class="choiceBtn" data-subject="english" data-value="exam" aria-pressed="false"><span class="choiceIcon">◎</span><span><b>ศัพท์สอบ</b><small>1,000 คำ</small></span></button>
                 <button type="button" class="choiceBtn" data-subject="english" data-value="conversations" aria-pressed="false"><span class="choiceIcon">◌◌</span><span><b>บทสนทนา</b><small>500 ประโยค</small></span></button>
@@ -1421,6 +1473,8 @@
             </section>
             <select id="contentType" class="settingValue" tabindex="-1" aria-hidden="true">
               <option value="english_quiz" selected>ข้อสอบภาษาอังกฤษ · 10 ชุด · ชุดละ 500 ข้อ</option>
+              <option value="english_vocab">แบบทดสอบคำศัพท์ ป.3–ป.6</option>
+              <option value="english_lessons">บทเรียนภาษาอังกฤษ + แบบทดสอบรายเรื่อง</option>
               <option value="words">คำศัพท์ 1,500 คำ</option>
               <option value="exam">ศัพท์สอบ TOEFL · TOEIC · IELTS · KKU-AELT 1,000 คำ</option>
               <option value="conversations">บทสนทนา 500 ประโยค</option>
@@ -1457,6 +1511,57 @@
               </div>
             </div>
           </div>
+          <div class="field wide missionPanel missionSubPanel quizSetupPanel" data-settings-panel="content" data-main-section="english" id="englishVocabField" role="tabpanel" aria-labelledby="mainMenuEnglish" hidden>
+            <label><span>ABC</span> แบบทดสอบคำศัพท์ภาษาอังกฤษ ป.3–ป.6 · แปลความหมาย · เติมคำในประโยค</label>
+            <div class="quizSetupGrid englishSetup">
+              <div class="quizOptionGroup">
+                <label id="vocabGradeLabel"><span>GRADE</span> เลือกชั้นเรียน</label>
+                <div class="choiceGrid vocabGradeGrid" data-select="vocabGrade" role="group" aria-labelledby="vocabGradeLabel">
+                  <button type="button" class="choiceBtn active" data-value="p3" aria-pressed="true"><span><b>ศัพท์ ป.3</b><small data-vocab-count="p3">VOCABULARY</small></span></button>
+                  <button type="button" class="choiceBtn" data-value="p4" aria-pressed="false"><span><b>ศัพท์ ป.4</b><small data-vocab-count="p4">VOCABULARY</small></span></button>
+                  <button type="button" class="choiceBtn" data-value="p5" aria-pressed="false"><span><b>ศัพท์ ป.5</b><small data-vocab-count="p5">VOCABULARY</small></span></button>
+                  <button type="button" class="choiceBtn" data-value="p6" aria-pressed="false"><span><b>ศัพท์ ป.6</b><small data-vocab-count="p6">VOCABULARY</small></span></button>
+                </div>
+                <select id="vocabGrade" class="settingValue" tabindex="-1" aria-hidden="true"><option value="p3" selected>ป.3</option><option value="p4">ป.4</option><option value="p5">ป.5</option><option value="p6">ป.6</option></select>
+              </div>
+              <div class="quizOptionGroup">
+                <label id="vocabCountLabel"><span>SESSION</span> เลือกจำนวนข้อ</label>
+                <div class="choiceGrid quizCountGrid" data-select="vocabQuizCount" role="group" aria-labelledby="vocabCountLabel">
+                  <button type="button" class="choiceBtn active" data-value="40" aria-pressed="true"><span><b>40 ข้อ</b><small>QUICK TEST</small></span></button>
+                  <button type="button" class="choiceBtn" data-value="60" aria-pressed="false"><span><b>60 ข้อ</b><small>STANDARD</small></span></button>
+                  <button type="button" class="choiceBtn" data-value="80" aria-pressed="false"><span><b>80 ข้อ</b><small>FULL TEST</small></span></button>
+                </div>
+                <select id="vocabQuizCount" class="settingValue" tabindex="-1" aria-hidden="true"><option value="40" selected>40 ข้อ</option><option value="60">60 ข้อ</option><option value="80">80 ข้อ</option></select>
+              </div>
+            </div>
+          </div>
+          <div class="field wide missionPanel missionSubPanel quizSetupPanel lessonSetupPanel" data-settings-panel="content" data-main-section="english" id="englishLessonField" role="tabpanel" aria-labelledby="mainMenuEnglish" hidden>
+            <label><span>📖</span> บทเรียนภาษาอังกฤษรายเรื่อง · อ่านบทเรียนแล้วทำแบบทดสอบ</label>
+            <div class="quizSetupGrid englishSetup">
+              <div class="quizOptionGroup lessonTopicGroup">
+                <label id="lessonTopicLabel"><span>TOPIC</span> เลือกเรื่องที่จะเรียน</label>
+                <div class="choiceGrid lessonTopicGrid" id="lessonTopicGrid" data-select="lessonTopic" role="group" aria-labelledby="lessonTopicLabel"></div>
+                <select id="lessonTopic" class="settingValue" tabindex="-1" aria-hidden="true"></select>
+              </div>
+              <div class="quizOptionGroup lessonStartGroup">
+                <label id="lessonCountLabel"><span>LESSON</span> อ่านบทเรียน แล้วเลือกจำนวนข้อ</label>
+                <article class="lessonBrief" id="lessonBrief" aria-live="polite">
+                  <span class="lessonBriefIcon" id="lessonBriefIcon">Aa</span>
+                  <div>
+                    <small id="lessonBriefGroup">บทเรียน</small>
+                    <h3 id="lessonBriefTitle">เลือกเรื่องที่จะเรียน</h3>
+                    <p id="lessonBriefSummary"></p>
+                  </div>
+                  <button type="button" class="lessonReadBtn" id="lessonReadBtn">📖 อ่านบทเรียนก่อนทำแบบทดสอบ</button>
+                </article>
+                <div class="choiceGrid lessonCountGrid" data-select="lessonQuizCount" role="group" aria-labelledby="lessonCountLabel">
+                  <button type="button" class="choiceBtn active" data-value="40" aria-pressed="true"><span><b>40 ข้อ</b><small>STANDARD</small></span></button>
+                  <button type="button" class="choiceBtn" data-value="60" aria-pressed="false"><span><b>60 ข้อ</b><small>ครบทุกข้อของเรื่องนี้</small></span></button>
+                </div>
+                <select id="lessonQuizCount" class="settingValue" tabindex="-1" aria-hidden="true"><option value="40" selected>40 ข้อ</option><option value="60">60 ข้อ</option></select>
+              </div>
+            </div>
+          </div>
           <div class="field wide missionPanel missionSubPanel quizSetupPanel" data-settings-panel="content" data-main-section="math" id="mathQuizField" role="tabpanel" aria-labelledby="mainMenuMath" hidden>
             <label><span>Σ</span> คลังคณิตศาสตร์ชั้นละ 500 ข้อ · โจทย์ปัญหา 250 ข้อ (50%)</label>
             <div class="quizSetupGrid mathSetup">
@@ -1473,8 +1578,9 @@
                   <button type="button" class="choiceBtn active" data-value="balanced" aria-pressed="true"><span><b>ตามระดับชั้น</b><small>สมดุลทุกหัวข้อ</small></span></button>
                   <button type="button" class="choiceBtn" data-value="triam" aria-pressed="false"><span><b>เตรียมอุดม</b><small>พีชคณิต · เรขาคณิต</small></span></button>
                   <button type="button" class="choiceBtn" data-value="mwit" aria-pressed="false"><span><b>มหิดลวิทย์</b><small>เหตุผล · ประยุกต์</small></span></button>
+                  <button type="button" class="choiceBtn" data-value="asmopss" aria-pressed="false"><span><b>ASMOPSS</b><small>แนวแข่งขัน · คิดวิเคราะห์</small></span></button>
                 </div>
-                <select id="mathTrack" class="settingValue" tabindex="-1" aria-hidden="true"><option value="balanced" selected>ตามระดับชั้น</option><option value="triam">แนวเตรียมอุดม</option><option value="mwit">แนวมหิดลวิทยานุสรณ์</option></select>
+                <select id="mathTrack" class="settingValue" tabindex="-1" aria-hidden="true"><option value="balanced" selected>ตามระดับชั้น</option><option value="triam">แนวเตรียมอุดม</option><option value="mwit">แนวมหิดลวิทยานุสรณ์</option><option value="asmopss">แนว ASMOPSS</option></select>
               </div>
               <div class="quizOptionGroup">
                 <label id="mathCountLabel"><span>SET</span> จำนวนข้อ</label>
@@ -1627,8 +1733,27 @@
         9) ระหว่างเล่น กด <b>◉ ใช้กล้อง</b> หรือ <b>✦ ไม่ใช้กล้อง</b> ที่แถบด้านบนเพื่อสลับโหมดได้ทันที<br>
         10) ในโหมด <b>ไม่จับเวลา</b> กด <b>■ จบภารกิจ</b> เมื่อต้องการดูผลสรุปและ WPM จากเวลาที่ฝึกจริง<br>
         11) กดปุ่ม <b>🎭</b> ระหว่างเล่น เพื่อสลับหน้ากาก AR อย่างรวดเร็ว<br>
-        12) โหมดข้อสอบแสดงเฉลยทันที เลือกชุด 40/60 ข้อ และกด <b>■ จบภารกิจ</b> เพื่อดูผลก่อนครบชุดได้<br><br>
+        12) โหมดข้อสอบแสดงเฉลยทันที เลือกชุด 40/60 ข้อ และกด <b>■ จบภารกิจ</b> เพื่อดูผลก่อนครบชุดได้<br>
+        13) <b>ศัพท์ ป.3–ป.6</b> เลือกชั้นแล้วทำ 40/60/80 ข้อ ส่วน <b>บทเรียน</b> เลือกเรื่อง กด 📖 อ่านบทเรียน แล้วทำแบบทดสอบเรื่องละ 40/60 ข้อ · คณิตศาสตร์มีแนว <b>ASMOPSS</b> ให้เลือกในขั้นแนวข้อสอบ<br><br>
         <small>หมายเหตุ: คะแนนเสียงวัดจากความตรงของข้อความที่เบราว์เซอร์รู้จำ ส่วนข้อสอบเป็นแบบฝึกที่จัดทำขึ้นเพื่อเตรียมตัว ไม่ใช่ข้อสอบทางการของสถานศึกษาหรือเจ้าของสนามสอบ</small>
+      </div>
+    </div>
+  </div>
+
+  <div id="lessonReader" role="dialog" aria-modal="true" aria-labelledby="lessonReaderTitle">
+    <div class="modal libraryModal lessonReaderModal">
+      <div class="libraryHead">
+        <div>
+          <div class="libraryEyebrow" id="lessonReaderEyebrow">ENGLISH LESSON</div>
+          <h2 id="lessonReaderTitle">บทเรียน</h2>
+          <p id="lessonReaderSub"></p>
+        </div>
+        <button class="iconBtn libraryClose" id="closeLessonReader" type="button" aria-label="ปิดบทเรียน">✕</button>
+      </div>
+      <div class="libraryBody lessonReaderBody" id="lessonReaderBody"></div>
+      <div class="lessonReaderFoot">
+        <button type="button" class="miniBtn" id="lessonReaderBack">← กลับไปเลือกเรื่อง</button>
+        <button type="button" class="quizNext" id="lessonReaderStart">เริ่มทำแบบทดสอบ →</button>
       </div>
     </div>
   </div>
@@ -1720,6 +1845,15 @@
 <script src="data/exam-pronunciation-bank.js"></script>
 <script src="data/tense-pronunciation-bank.js"></script>
 <script src="data/quiz-bank.js"></script>
+<script src="data/english-vocab.js"></script>
+<script src="data/english-lessons/01-basics.js"></script>
+<script src="data/english-lessons/02-nouns.js"></script>
+<script src="data/english-lessons/03-verbs.js"></script>
+<script src="data/english-lessons/04-tenses.js"></script>
+<script src="data/english-lessons/05-words.js"></script>
+<script src="data/english-lessons/06-sentences.js"></script>
+<script src="data/english-study.js"></script>
+<script src="data/asmopss-bank.js"></script>
 <script>
 (() => {
   const $ = s => document.querySelector(s);
@@ -2807,7 +2941,7 @@
       ui.timeLabel.textContent = 'เวลาสอบ';
       ui.hearts.textContent = `✓ ${state.quizCorrect}`;
       ui.accuracy.textContent = (state.quizAnswered ? Math.round(state.quizCorrect/state.quizAnswered*100) : 100) + '%';
-      ui.langMode.textContent = state.contentType === 'english_quiz' ? 'EN' : 'MATH';
+      ui.langMode.textContent = isEnglishQuizType() ? 'EN' : 'MATH';
       return;
     }
     ui.level.textContent = state.level;
@@ -3093,28 +3227,42 @@
     return result;
   }
 
+  const STUDY_QUIZ_TYPES = ['english_vocab','english_lessons'];
   function isQuizType(value=$('#contentType').value){
-    return value === 'english_quiz' || value === 'math_quiz';
+    return value === 'english_quiz' || value === 'math_quiz' || STUDY_QUIZ_TYPES.includes(value);
+  }
+  function isEnglishQuizType(value=state.contentType){
+    return value === 'english_quiz' || STUDY_QUIZ_TYPES.includes(value);
+  }
+  // สลับตำแหน่งตัวเลือกใหม่ทุกครั้งที่เริ่มทำ เพื่อไม่ให้จำตำแหน่งคำตอบได้
+  function reshuffleChoices(item){
+    const order = shuffleQuiz(item.choices.map((_,index) => index));
+    return {...item,choices:order.map(index => item.choices[index]),answer:order.indexOf(item.answer)};
   }
 
   function renderQuizQuestion(){
     const item = state.quizItems[state.quizIndex];
     if(!item){ finishQuiz(); return; }
     const englishExam = state.contentType === 'english_quiz';
+    const studyMode = STUDY_QUIZ_TYPES.includes(state.contentType);
     state.quizLocked = false;
     state.level = state.quizIndex + 1;
     ui.quizPanel.dataset.questionType = item.questionType === 'word_problem' ? 'word_problem' : 'skill';
-    ui.quizEyebrow.textContent = `${state.contentType === 'english_quiz' ? 'ENGLISH EXAM' : 'MATH EXAM'} // ${item.category}`;
+    const eyebrow = {english_quiz:'ENGLISH EXAM',english_vocab:'VOCABULARY TEST',english_lessons:'ENGLISH LESSON',math_quiz:'MATH EXAM'}[state.contentType] || 'EXAM';
+    ui.quizEyebrow.textContent = `${eyebrow} // ${item.category}`;
     ui.quizTitle.textContent = state.quizTitle;
     ui.quizCurrent.textContent = state.quizIndex + 1;
     ui.quizTotal.textContent = state.quizItems.length;
     ui.quizProgressBar.style.width = `${state.quizIndex/state.quizItems.length*100}%`;
     ui.quizQuestion.textContent = item.question;
     ui.quizAnswers.innerHTML = item.choices.map((choice,index) => `<button class="quizAnswer" type="button" data-answer-index="${index}"><span>${String.fromCharCode(65+index)}</span>${escapeHTML(choice)}</button>`).join('');
-    applyGloss(ui.quizQuestion);
-    applyGloss(ui.quizAnswers);
+    // แบบทดสอบคำศัพท์ถามความหมายโดยตรง จึงไม่แสดงคำแปลแบบชี้แล้วเห็น
+    if(state.contentType !== 'english_vocab'){
+      applyGloss(ui.quizQuestion);
+      applyGloss(ui.quizAnswers);
+    }
     ui.quizFeedback.className = 'quizFeedback';
-    ui.quizFeedback.textContent = englishExam ? 'Choose the best answer.' : 'เลือกคำตอบที่ถูกต้องที่สุด';
+    ui.quizFeedback.textContent = englishExam ? 'Choose the best answer.' : studyMode ? 'เลือกคำตอบที่ถูกต้องที่สุด · Choose the best answer.' : 'เลือกคำตอบที่ถูกต้องที่สุด';
     ui.quizNextBtn.hidden = true;
     ui.quizNextBtn.textContent = state.quizIndex === state.quizItems.length-1 ? (englishExam ? 'View results →' : 'ดูผลสรุป →') : (englishExam ? 'Next question →' : 'ข้อถัดไป →');
     updateHUD();
@@ -3192,17 +3340,47 @@
       const source = quizBank.english[state.quizLevel] || [];
       state.quizItems = shuffleQuiz(source).slice(0,count);
       state.quizTitle = `${quizBank.labels.english[state.quizLevel]} · ${state.quizItems.length} QUESTIONS`;
+    }else if(contentType === 'english_vocab'){
+      const study = window.AR_ENGLISH_STUDY;
+      state.quizLevel = $('#vocabGrade').value;
+      state.quizTrack = 'vocab';
+      const count = Number($('#vocabQuizCount').value);
+      const source = study?.vocab[state.quizLevel] || [];
+      // หนึ่งคำต่อหนึ่งข้อ: ไม่ถามคำเดิมซ้ำในรอบเดียวกัน
+      const usedWords = new Set();
+      const picked = [];
+      shuffleQuiz(source).forEach(item => {
+        if(picked.length >= count || usedWords.has(item.word)) return;
+        usedWords.add(item.word);
+        picked.push(item);
+      });
+      state.quizItems = picked.map(reshuffleChoices);
+      state.quizTitle = `${study?.labels.vocab[state.quizLevel] || 'คำศัพท์'} · ${state.quizItems.length} ข้อ`;
+    }else if(contentType === 'english_lessons'){
+      const study = window.AR_ENGLISH_STUDY;
+      const topic = study?.topics.find(item => item.id === $('#lessonTopic').value);
+      state.quizLevel = topic?.id || '';
+      state.quizTrack = 'lesson';
+      const count = Number($('#lessonQuizCount').value);
+      state.quizItems = shuffleQuiz(topic?.questions || []).slice(0,count).map(reshuffleChoices);
+      state.quizTitle = topic ? `${topic.title} · ${topic.titleEn} · ${state.quizItems.length} ข้อ` : '';
     }else{
       state.quizLevel = $('#mathGrade').value;
       state.quizTrack = $('#mathTrack').value;
       const count = Number($('#mathQuizCount').value);
-      const source = quizBank.math[state.quizLevel] || [];
-      const filtered = state.quizTrack === 'balanced' ? source : source.filter(item => item.track === 'standard' || item.track === state.quizTrack);
+      const asmopss = state.quizTrack === 'asmopss';
+      const source = asmopss ? (window.AR_ASMOPSS_BANK?.[state.quizLevel] || []) : (quizBank.math[state.quizLevel] || []);
+      const filtered = state.quizTrack === 'balanced' || asmopss ? source : source.filter(item => item.track === 'standard' || item.track === state.quizTrack);
       const wordProblemCount = Math.floor(count/2);
       const wordProblems = shuffleQuiz(filtered.filter(item => item.questionType === 'word_problem')).slice(0,wordProblemCount);
       const skillQuestions = shuffleQuiz(filtered.filter(item => item.questionType !== 'word_problem')).slice(0,count-wordProblemCount);
-      state.quizItems = shuffleQuiz([...wordProblems,...skillQuestions]);
-      const trackLabel = {balanced:'ตามระดับชั้น',triam:'แนวเตรียมอุดม',mwit:'แนวมหิดลวิทยานุสรณ์'}[state.quizTrack];
+      const picked = [...wordProblems,...skillQuestions];
+      if(picked.length < count){
+        const used = new Set(picked);
+        picked.push(...shuffleQuiz(filtered.filter(item => !used.has(item))).slice(0,count-picked.length));
+      }
+      state.quizItems = shuffleQuiz(picked);
+      const trackLabel = {balanced:'ตามระดับชั้น',triam:'แนวเตรียมอุดม',mwit:'แนวมหิดลวิทยานุสรณ์',asmopss:'แนว ASMOPSS'}[state.quizTrack];
       state.quizTitle = `คณิตศาสตร์ ${quizBank.labels.math[state.quizLevel]} · ${trackLabel} · ${state.quizItems.length} ข้อ (โจทย์ปัญหา ${wordProblems.length})`;
     }
     if(!state.quizItems.length){
@@ -3333,13 +3511,13 @@
   const missionConfig = document.querySelector('.missionConfig');
   const missionLaunch = document.querySelector('.missionLaunch');
   const orbitDrillHead = $('#orbitDrillHead');
-  const orbitalGroups = [...document.querySelectorAll('.contentModeGrid,.englishExamGrid,.quizGradeGrid,.quizTrackGrid,.quizCountGrid,.learningPathGrid,.tenseGrid,#settingsPanelLanguage .choiceGrid,#settingsPanelDuration .choiceGrid,#settingsPanelSpeech .choiceGrid,.themePreview')];
+  const orbitalGroups = [...document.querySelectorAll('.contentModeGrid,.englishExamGrid,.vocabGradeGrid,.quizGradeGrid,.quizTrackGrid,.quizCountGrid,.learningPathGrid,.tenseGrid,#settingsPanelLanguage .choiceGrid,#settingsPanelDuration .choiceGrid,#settingsPanelSpeech .choiceGrid,.themePreview')];
   const menuLabels = {english:'ภาษาอังกฤษ',math:'คณิตศาสตร์',typing:'ฝึกพิมพ์',power:'ชุดพลัง'};
   const orbitFlows = {
     english:[
       {panel:'settingsPanelContent',group:'#settingsPanelContent .contentModeGrid',accepts:['contentType'],title:'เลือกรูปแบบภาษาอังกฤษ'},
-      {panel:()=>$('#contentType').value === 'tenses' ? 'tenseField' : 'englishQuizField',group:()=>$('#contentType').value === 'tenses' ? '#tenseField .tenseGrid' : '#englishQuizField .quizOptionGroup:nth-child(1) .choiceGrid',accepts:['tenseType','englishLevel'],title:'เลือกเนื้อหา'},
-      {panel:()=>$('#contentType').value === 'tenses' ? 'settingsPanelDuration' : 'englishQuizField',group:()=>$('#contentType').value === 'tenses' ? '#settingsPanelDuration .choiceGrid' : '#englishQuizField .quizOptionGroup:nth-child(2) .choiceGrid',accepts:['duration','englishQuizCount'],title:'เลือกรอบการฝึก',final:true}
+      {panel:()=>englishStage(0).panel,group:()=>englishStage(0).group,accepts:['tenseType','englishLevel','vocabGrade','lessonTopic'],title:()=>englishStage(0).title},
+      {panel:()=>englishStage(1).panel,group:()=>englishStage(1).group,accepts:['duration','englishQuizCount','vocabQuizCount','lessonQuizCount'],title:()=>englishStage(1).title,final:true}
     ],
     math:[
       {panel:'mathQuizField',group:'#mathQuizField .quizOptionGroup:nth-child(1) .choiceGrid',accepts:['mathGrade'],title:'เลือกชั้นเรียน'},
@@ -3357,6 +3535,15 @@
       {panel:'settingsPanelTheme',group:'#settingsPanelTheme .themePreview',accepts:['heroTheme'],title:'เลือกชุดพลัง AR',final:true}
     ]
   };
+  function englishStage(step){
+    const stages = {
+      tenses:[{panel:'tenseField',group:'#tenseField .tenseGrid',title:'เลือกเนื้อหา'},{panel:'settingsPanelDuration',group:'#settingsPanelDuration .choiceGrid',title:'เลือกรอบการฝึก'}],
+      english_vocab:[{panel:'englishVocabField',group:'#englishVocabField .quizOptionGroup:nth-child(1) .choiceGrid',title:'เลือกชั้นเรียน · คำศัพท์'},{panel:'englishVocabField',group:'#englishVocabField .quizOptionGroup:nth-child(2) .choiceGrid',title:'เลือกจำนวนข้อ'}],
+      english_lessons:[{panel:'englishLessonField',group:'#englishLessonField .quizOptionGroup:nth-child(1) .choiceGrid',title:'เลือกเรื่องที่จะเรียน'},{panel:'englishLessonField',group:'#englishLessonField .quizOptionGroup:nth-child(2) .choiceGrid',title:'อ่านบทเรียน · เลือกจำนวนข้อ'}],
+      english_quiz:[{panel:'englishQuizField',group:'#englishQuizField .quizOptionGroup:nth-child(1) .choiceGrid',title:'เลือกเนื้อหา'},{panel:'englishQuizField',group:'#englishQuizField .quizOptionGroup:nth-child(2) .choiceGrid',title:'เลือกรอบการฝึก'}]
+    };
+    return (stages[$('#contentType').value] || stages.english_quiz)[step];
+  }
   let activeMainMenu = '';
   let activeFlowIndex = 0;
   let orbitView = 'main';
@@ -3459,7 +3646,7 @@
     const ringX = Math.min(spanX, spanY * 1.45);
     return { x: ringX / width * 100, y: ringY / height * 100 };
   }
-  const CONTENT_MODES_BY_MENU = { english:['english_quiz','tenses'], typing:['words','exam','conversations'] };
+  const CONTENT_MODES_BY_MENU = { english:['english_quiz','english_vocab','english_lessons','tenses'], typing:['words','exam','conversations'] };
   function applyContentModeVisibility(group){
     if(!group.classList.contains('contentModeGrid')) return;
     const allowed = CONTENT_MODES_BY_MENU[activeMainMenu] || CONTENT_MODES_BY_MENU.typing;
@@ -3608,7 +3795,7 @@
     mainModeNav.hidden = isSubView;
     missionConfig.hidden = !isSubView;
     orbitDrillHead.hidden = !isSubView;
-    document.querySelectorAll('#englishQuizField .quizOptionGroup,#mathQuizField .quizOptionGroup').forEach(group => group.classList.add('flowGroupHidden'));
+    document.querySelectorAll('#englishQuizField .quizOptionGroup,#englishVocabField .quizOptionGroup,#englishLessonField .quizOptionGroup,#mathQuizField .quizOptionGroup').forEach(group => group.classList.add('flowGroupHidden'));
     const activeGroup = isSubView && stage ? document.querySelector(stageValue(stage.group)) : null;
     activeGroup?.closest('.quizOptionGroup')?.classList.remove('flowGroupHidden');
     settingsPanels.forEach(panel => {
@@ -3722,6 +3909,8 @@
     input.placeholder = usesSentences ? 'พิมพ์ประโยคที่เห็น แล้วกด Enter...' : 'พิมพ์คำที่เห็น แล้วกด Enter...';
     $('#tenseField').hidden = !tenseMode;
     $('#englishQuizField').hidden = value !== 'english_quiz';
+    $('#englishVocabField').hidden = value !== 'english_vocab';
+    $('#englishLessonField').hidden = value !== 'english_lessons';
     $('#mathQuizField').hidden = value !== 'math_quiz';
     $('#difficultyField').hidden = tenseMode || quizMode;
     $('#settingsPanelLanguage').hidden = quizMode;
@@ -3732,8 +3921,10 @@
       exam:'เปิดคลังศัพท์ TOEFL · TOEIC · IELTS · KKU-AELT พร้อมติดตามความแม่นยำ',
       conversations:'ฝึกประโยคสนทนาที่ใช้จริง พิมพ์ให้ถูก แล้วพูดตามเพื่อรับคะแนนเสียง',
       tenses:'เลือกหนึ่งใน 12 Tenses แล้วฝึกจากสถานการณ์ชีวิตประจำวัน Tense ละ 300 ประโยค',
+      english_vocab:'แบบทดสอบคำศัพท์ ป.3–ป.6 แยกตามชั้น ทั้งแปลความหมาย บอกคำภาษาอังกฤษ และเติมคำในประโยค เลือกทำได้ 40, 60 หรือ 80 ข้อ',
+      english_lessons:'เลือกเรื่องที่อยากเรียน อ่านบทเรียนภาษาไทยพร้อมตัวอย่าง แล้วทำแบบทดสอบเรื่องละ 40–60 ข้อ มีเฉลยอธิบายทุกข้อ',
       english_quiz:'ข้อสอบภาษาอังกฤษล้วน 10 ชุด ชุดละ 500 ข้อ ครบ Grammar, Reading, Usage, Conversation และรูปแบบเฉพาะของแต่ละสนามสอบ',
-      math_quiz:'เลือกชั้น ป.3–ม.3 จากคลังชั้นละ 500 ข้อ โดยครึ่งหนึ่งเป็นโจทย์ปัญหาวิเคราะห์สถานการณ์ พร้อมแนวเตรียมอุดมและมหิดลวิทยานุสรณ์'
+      math_quiz:'เลือกชั้น ป.3–ม.3 จากคลังชั้นละ 500 ข้อ โดยครึ่งหนึ่งเป็นโจทย์ปัญหาวิเคราะห์สถานการณ์ พร้อมแนวเตรียมอุดม มหิดลวิทยานุสรณ์ และแนวแข่งขัน ASMOPSS'
     };
     setAiBrief(briefings[value] || briefings.words);
     const launch = $('#startBtn');
@@ -3772,6 +3963,82 @@
     if(practiceModes) practiceModes.hidden = value === 'math';
     refreshMainMenuPanels();
   }
+
+  /* ---------- บทเรียนภาษาอังกฤษรายเรื่อง + แบบทดสอบคำศัพท์ ป.3–ป.6 ---------- */
+  const englishStudy = window.AR_ENGLISH_STUDY;
+  function lessonTopicById(id){ return englishStudy?.topics.find(topic => topic.id === id); }
+  function buildLessonTopicChoices(){
+    const grid = $('#lessonTopicGrid'), select = $('#lessonTopic');
+    if(!grid || !select || !englishStudy) return;
+    let group = '';
+    const parts = [];
+    englishStudy.topics.forEach((topic,index) => {
+      if(topic.group !== group){
+        group = topic.group;
+        parts.push(`<h4 class="lessonGroupHead">${escapeHTML(topic.groupLabel)}</h4>`);
+      }
+      parts.push(`<button type="button" class="choiceBtn${index === 0 ? ' active' : ''}" data-value="${escapeHTML(topic.id)}" aria-pressed="${index === 0}"><span class="choiceIcon">${escapeHTML(topic.icon)}</span><span><b>${escapeHTML(topic.title)}</b><small>${escapeHTML(topic.titleEn)} · ${escapeHTML(topic.grade)} · ${topic.questions.length} ข้อ</small></span></button>`);
+    });
+    grid.innerHTML = parts.join('');
+    select.innerHTML = englishStudy.topics.map((topic,index) => `<option value="${escapeHTML(topic.id)}"${index === 0 ? ' selected' : ''}>${escapeHTML(topic.title)}</option>`).join('');
+    const meta = englishStudy.meta;
+    $('#lessonModeHint').textContent = `${meta.topicCount} เรื่อง · เรื่องละ 60 ข้อ`;
+    $('#vocabModeHint').textContent = `${meta.vocabWordCount.toLocaleString()} คำ · 40–80 ข้อ`;
+    document.querySelectorAll('[data-vocab-count]').forEach(node => {
+      const info = meta.vocab[node.dataset.vocabCount];
+      if(info) node.textContent = `${info.words} คำ · ${info.questions} ข้อ`;
+    });
+  }
+  function updateLessonBrief(){
+    const topic = lessonTopicById($('#lessonTopic').value);
+    if(!topic) return;
+    $('#lessonBriefIcon').textContent = topic.icon;
+    $('#lessonBriefGroup').textContent = `${topic.groupLabel} · ${topic.grade}`;
+    $('#lessonBriefTitle').textContent = `${topic.title} · ${topic.titleEn}`;
+    $('#lessonBriefSummary').textContent = topic.lesson?.summary || '';
+  }
+  function renderLessonBody(topic){
+    const lesson = topic.lesson || {};
+    const examples = rows => rows?.length ? `<ul class="lessonExamples">${rows.map(([en,th]) => `<li><b lang="en">${escapeHTML(en)}</b><span>${escapeHTML(th)}</span></li>`).join('')}</ul>` : '';
+    const table = rows => rows?.length > 1 ? `<div class="lessonTableWrap"><table class="lessonTable"><thead><tr>${rows[0].map(cell => `<th>${escapeHTML(cell)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(row => `<tr>${row.map(cell => `<td>${escapeHTML(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
+    const paragraphs = text => String(text || '').split(/\n+/).filter(Boolean).map(line => `<p>${escapeHTML(line)}</p>`).join('');
+    const sections = (lesson.sections || []).map((section,index) => `<section class="lessonSection"><h3><span class="lessonNum">${String(index+1).padStart(2,'0')}</span><span>${escapeHTML(section.heading)}</span></h3>${paragraphs(section.text)}${table(section.table)}${examples(section.examples)}</section>`).join('');
+    const mistakes = lesson.mistakes?.length ? `<section class="lessonSection lessonMistakes"><h3><span class="lessonNum">!</span><span>ข้อผิดพลาดที่พบบ่อย</span></h3><ul>${lesson.mistakes.map(([wrong,right,why]) => `<li><s lang="en">${escapeHTML(wrong)}</s><b lang="en">✓ ${escapeHTML(right)}</b><span>${escapeHTML(why)}</span></li>`).join('')}</ul></section>` : '';
+    const tips = lesson.tips?.length ? `<section class="lessonSection lessonTips"><h3><span class="lessonNum">★</span><span>เคล็ดลับจำง่าย</span></h3><ul>${lesson.tips.map(tip => `<li>${escapeHTML(tip)}</li>`).join('')}</ul></section>` : '';
+    return `<p class="lessonSummary">${escapeHTML(lesson.summary || '')}</p>${sections}${mistakes}${tips}<p class="lessonNote">แบบทดสอบเรื่องนี้มี ${topic.questions.length} ข้อ · ทุกข้อมีคำอธิบายหลังตอบ · เนื้อหาจัดทำขึ้นเพื่อฝึกฝน ไม่ใช่ข้อสอบทางการ</p>`;
+  }
+  function openLessonReader(topicId=$('#lessonTopic').value){
+    const topic = lessonTopicById(topicId);
+    if(!topic) return;
+    $('#lessonReaderEyebrow').textContent = `ENGLISH LESSON · ${topic.groupLabel} · ${topic.grade}`;
+    $('#lessonReaderTitle').textContent = topic.title;
+    $('#lessonReaderSub').textContent = topic.titleEn;
+    $('#lessonReaderBody').innerHTML = renderLessonBody(topic);
+    $('#lessonReaderBody').scrollTop = 0;
+    $('#lessonReaderStart').textContent = `เริ่มทำแบบทดสอบ ${$('#lessonQuizCount').value} ข้อ →`;
+    applyGloss($('#lessonReaderBody'));
+    $('#lessonReader').style.display = 'grid';
+    setTimeout(() => $('#closeLessonReader').focus(),40);
+  }
+  function closeLessonReader(){
+    $('#lessonReader').style.display = 'none';
+    $('#lessonReadBtn')?.focus();
+  }
+  buildLessonTopicChoices();
+  updateLessonBrief();
+  $('#lessonTopic').addEventListener('change',updateLessonBrief);
+  $('#lessonReadBtn').addEventListener('click',() => openLessonReader());
+  $('#closeLessonReader').addEventListener('click',closeLessonReader);
+  $('#lessonReaderBack').addEventListener('click',() => {
+    closeLessonReader();
+    if(orbitView === 'sub' && activeMainMenu === 'english' && activeFlowIndex > 0) goBackOrbit();
+  });
+  $('#lessonReaderStart').addEventListener('click',() => {
+    $('#lessonReader').style.display = 'none';
+    $('#contentType').value = 'english_lessons';
+    startQuiz();
+  });
+  $('#lessonReader').addEventListener('click',event => { if(event.target.id === 'lessonReader') closeLessonReader(); });
 
   document.querySelectorAll('.choiceGrid[data-select]').forEach(group => {
     const select = document.getElementById(group.dataset.select);
@@ -3981,7 +4248,10 @@
   };
 
   document.addEventListener('keydown', event => {
-    if(event.key === 'Escape' && ui.library.style.display === 'grid'){
+    if(event.key === 'Escape' && $('#lessonReader').style.display === 'grid'){
+      event.preventDefault();
+      closeLessonReader();
+    }else if(event.key === 'Escape' && ui.library.style.display === 'grid'){
       event.preventDefault();
       closeLibrary();
     }else if(event.key === 'Escape' && ui.help.style.display === 'grid'){
