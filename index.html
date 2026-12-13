@@ -5,6 +5,59 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>AR Hero Typing Quest — Thai / English</title>
 <style>
+
+  /* น้องฌอห์น: ฝึกเขียนคำศัพท์ (เขียนบนไอแพด หรือพิมพ์) */
+  #johnWriter{position:absolute;inset:0;z-index:57;display:none;place-items:center;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));background:rgba(1,8,16,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .jwCard{display:flex;flex-direction:column;gap:12px;width:min(960px,100%);height:min(900px,100%);padding:16px 18px;border:1px solid rgba(118,255,154,.38);border-radius:22px;background:linear-gradient(150deg,rgba(6,30,38,.98),rgba(5,12,26,.99));box-shadow:0 25px 70px rgba(0,0,0,.5)}
+  .jwCard[hidden]{display:none}
+  .jwTop{display:flex;align-items:center;gap:12px}
+  .jwTop b{color:#fff;font-size:17px;white-space:nowrap}
+  .jwBar{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+  .jwBar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#57e7ff,#76ff9a);transition:width .3s}
+  .jwStars{color:#ffd75f;font-weight:900;font-size:17px;white-space:nowrap}
+  .jwBtn{min-height:48px;padding:0 16px;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(255,255,255,.07);color:#fff;font-size:16px;font-weight:800;cursor:pointer;touch-action:manipulation}
+  .jwBtn:disabled{opacity:.4;cursor:default}
+  .jwBtn.go{border:0;background:linear-gradient(90deg,#57e7ff,#76ff9a);color:#06151e;font-weight:1000}
+  .jwBtn.good{border-color:rgba(118,255,154,.6);background:rgba(118,255,154,.18);color:#c8ffd7}
+  .jwBtn.bad{border-color:rgba(255,102,126,.6);background:rgba(255,102,126,.15);color:#ffc5cf}
+  .jwBtn[hidden]{display:none}
+  .jwQuestion{display:grid;justify-items:center;gap:6px;padding:12px 14px;border:1px solid rgba(118,255,154,.22);border-radius:18px;background:rgba(118,255,154,.06);text-align:center}
+  .jwQuestion small{color:#9dffc0;font-size:14px;font-weight:800}
+  .jwPromptRow{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+  .jwPromptRow strong{color:#fff;font-size:clamp(34px,6.5vw,58px);line-height:1.15;font-weight:900}
+  .jwPromptRow strong[lang="en"]{font-family:"Comic Sans MS","Segoe Print","Chalkboard SE",ui-rounded,sans-serif;letter-spacing:.04em}
+  .jwPromptRow em{color:#9cb6cf;font-size:16px;font-style:normal}
+  .jwSay{width:52px;height:52px;border-radius:50%;padding:0;font-size:22px}
+  .jwLine{min-height:40px;font:900 clamp(24px,4vw,34px)/1.2 "Comic Sans MS","Segoe Print","Chalkboard SE",ui-rounded,sans-serif;letter-spacing:.16em;color:#bfe9ff}
+  .jwLine.good{color:#76ff9a}.jwLine.bad{color:#ff9db1}
+  .jwLine mark{background:none;color:#ffd75f}
+  .jwLine small{display:block;margin-top:2px;font:800 15px/1.3 "Noto Sans Thai",Tahoma,sans-serif;letter-spacing:0;color:#dceef4}
+  .jwTools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .jwModes{display:flex;gap:6px;padding:4px;border-radius:16px;background:rgba(255,255,255,.06)}
+  .jwModes .jwBtn{border-color:transparent;background:none;color:#9cb6cf}
+  .jwModes .jwBtn[aria-pressed="true"]{background:rgba(118,255,154,.2);color:#fff;border-color:rgba(118,255,154,.5)}
+  .jwPenTools{display:flex;gap:6px}.jwPenTools[hidden]{display:none}
+  .jwPad{position:relative;flex:1;min-height:150px;border-radius:18px;overflow:hidden;background:#fffdf4;box-shadow:inset 0 0 0 3px rgba(118,255,154,.35)}
+  .jwPad[hidden]{display:none}
+  .jwPad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+  .jwPad .jwPadHint{position:absolute;left:14px;bottom:8px;color:#8aa0b8;font-size:13px;pointer-events:none}
+  .jwTypeBox{flex:1;display:grid;place-items:center;min-height:120px}
+  .jwTypeBox[hidden]{display:none}
+  .jwTypeBox input{width:min(620px,100%);padding:16px 20px;border:3px solid rgba(118,255,154,.45);border-radius:18px;background:#fffdf4;color:#13245e;text-align:center;font:900 clamp(30px,6vw,50px)/1.2 "Comic Sans MS","Segoe Print","Chalkboard SE",ui-rounded,sans-serif;letter-spacing:.08em;outline:none}
+  .jwTypeBox input:focus{border-color:#76ff9a;box-shadow:0 0 0 5px rgba(118,255,154,.18)}
+  .jwTypeBox input.good{border-color:#76ff9a;background:#eafff0}.jwTypeBox input.bad{border-color:#ff667e;background:#fff0f3}
+  .jwFoot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .jwFoot>div{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+  .jwFoot .jwBtn.go{min-width:170px}
+  .jwResult{justify-content:center;align-items:center;text-align:center;overflow-y:auto}
+  .jwResult h2{margin:0;color:#fff;font-size:30px}
+  .jwBigStars{font-size:44px;letter-spacing:.1em}
+  .jwResult p{margin:0;color:#dceef4;font-size:20px;font-weight:800}
+  .jwMissed{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:760px}
+  .jwMissed button{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border:1px solid rgba(255,157,177,.45);border-radius:12px;background:rgba(255,102,126,.1);color:#fff;font-size:16px;cursor:pointer}
+  .jwMissed b{font-family:"Comic Sans MS","Segoe Print","Chalkboard SE",ui-rounded,sans-serif;color:#ffd7df}
+  .jwResultBtns{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+  @media(max-height:620px){.jwCard{gap:8px;padding:10px 12px}.jwQuestion{padding:6px 10px;gap:2px}.jwPromptRow strong{font-size:32px}.jwBtn{min-height:42px}.jwSay{width:44px;height:44px}}
   :root{
     --bg:#07111d;
     --panel:rgba(6,15,28,.72);
@@ -1459,7 +1512,7 @@
           <button type="button" class="mainModeBtn" id="mainMenuMath" data-main-menu="math" role="tab" aria-selected="false" aria-controls="mathQuizField"><span class="mainModeIcon">Σ</span><span><b>คณิตศาสตร์</b><small>ป.3–ม.3 · 3,500 ข้อ · ASMOPSS</small></span></button>
           <button type="button" class="mainModeBtn" id="mainMenuTyping" data-main-menu="typing" role="tab" aria-selected="false" aria-controls="settingsPanelContent"><span class="mainModeIcon">⌨</span><span><b>ฝึกพิมพ์</b><small>คำศัพท์ · บทสนทนา · 12 Tenses</small></span></button>
           <button type="button" class="mainModeBtn" id="mainMenuPower" data-main-menu="power" role="tab" aria-selected="false" aria-controls="settingsPanelTheme"><span class="mainModeIcon">◇</span><span><b>ชุดพลัง</b><small>เลือกฮีโร่และพลัง AR</small></span></button>
-          <button type="button" class="mainModeBtn" id="mainMenuJohn" data-main-menu="john" role="tab" aria-selected="false" aria-controls="johnField"><span class="mainModeIcon">ฌ</span><span><b>น้องฌอห์น</b><small>การบ้านคำศัพท์ · ฝึกทุกวัน</small></span></button>
+          <button type="button" class="mainModeBtn" id="mainMenuJohn" data-main-menu="john" role="tab" aria-selected="false" aria-controls="johnField"><span class="mainModeIcon">ฌ</span><span><b>น้องฌอห์น</b><small>เขียนคำศัพท์ · ไอแพดหรือพิมพ์</small></span></button>
         </nav>
 
         <div class="config missionConfig">
@@ -1588,7 +1641,7 @@
             </div>
           </div>
           <div class="field wide missionPanel missionSubPanel quizSetupPanel lessonSetupPanel" data-settings-panel="content" data-main-section="john" id="johnField" role="tabpanel" aria-labelledby="mainMenuJohn" hidden>
-            <label><span>ฌ</span> แบบฝึกการบ้านน้องฌอห์น · คำศัพท์จากใบงานโรงเรียน</label>
+            <label><span>ฌ</span> ฝึกเขียนคำศัพท์การบ้านน้องฌอห์น · เขียนบนไอแพดหรือพิมพ์ก็ได้</label>
             <div class="quizSetupGrid englishSetup">
               <div class="quizOptionGroup lessonTopicGroup">
                 <label id="johnGroupLabel"><span>WORDS</span> เลือกหมวดคำศัพท์</label>
@@ -1597,25 +1650,21 @@
                 <select id="johnGroup" class="settingValue" tabindex="-1" aria-hidden="true"></select>
               </div>
               <div class="quizOptionGroup">
-                <label id="johnActivityLabel"><span>PLAY</span> เลือกกิจกรรม</label>
-                <div class="choiceGrid johnActivityGrid" data-select="johnActivity" role="group" aria-labelledby="johnActivityLabel">
-                  <button type="button" class="choiceBtn active" data-value="meaning" aria-pressed="true"><span class="choiceIcon">ก</span><span><b>แปลความหมาย</b><small>อังกฤษ → ไทย</small></span></button>
-                  <button type="button" class="choiceBtn" data-value="english" aria-pressed="false"><span class="choiceIcon">A</span><span><b>หาคำอังกฤษ</b><small>ไทย → อังกฤษ</small></span></button>
-                  <button type="button" class="choiceBtn" data-value="spelling" aria-pressed="false"><span class="choiceIcon">a_c</span><span><b>สะกดคำ</b><small>เติมตัวอักษร</small></span></button>
-                  <button type="button" class="choiceBtn" data-value="listen" aria-pressed="false"><span class="choiceIcon">🔊</span><span><b>ฟังแล้วเลือก</b><small>ฟังเสียงคำศัพท์</small></span></button>
-                  <button type="button" class="choiceBtn" data-value="mixed" aria-pressed="false"><span class="choiceIcon">★</span><span><b>ผสมทุกแบบ</b><small>ทบทวนรวม</small></span></button>
-                  <button type="button" class="choiceBtn" data-value="typing" aria-pressed="false"><span class="choiceIcon">⌨</span><span><b>ฝึกพิมพ์คำ</b><small>เกมพิมพ์คำศัพท์</small></span></button>
+                <label id="johnPromptLabel"><span>SHOW</span> ให้โจทย์ขึ้นเป็นภาษาอะไร</label>
+                <div class="choiceGrid johnPromptGrid" data-select="johnPrompt" role="group" aria-labelledby="johnPromptLabel">
+                  <button type="button" class="choiceBtn active" data-value="th" aria-pressed="true"><span class="choiceIcon">ก</span><span><b>ภาษาไทย</b><small>เห็นคำไทย → เขียนภาษาอังกฤษ</small></span></button>
+                  <button type="button" class="choiceBtn" data-value="en" aria-pressed="false"><span class="choiceIcon">A</span><span><b>ภาษาอังกฤษ</b><small>เห็นคำอังกฤษ → เขียนตาม</small></span></button>
                 </div>
-                <select id="johnActivity" class="settingValue" tabindex="-1" aria-hidden="true"><option value="meaning" selected>แปลความหมาย</option><option value="english">หาคำอังกฤษ</option><option value="spelling">สะกดคำ</option><option value="listen">ฟังแล้วเลือก</option><option value="mixed">ผสมทุกแบบ</option><option value="typing">ฝึกพิมพ์คำ</option></select>
+                <select id="johnPrompt" class="settingValue" tabindex="-1" aria-hidden="true"><option value="th" selected>ภาษาไทย</option><option value="en">ภาษาอังกฤษ</option></select>
               </div>
               <div class="quizOptionGroup">
-                <label id="johnCountLabel"><span>SET</span> เลือกจำนวนข้อ</label>
+                <label id="johnCountLabel"><span>SET</span> เลือกจำนวนคำ</label>
                 <div class="choiceGrid quizCountGrid" data-select="johnQuizCount" role="group" aria-labelledby="johnCountLabel">
-                  <button type="button" class="choiceBtn active" data-value="10" aria-pressed="true"><span><b>10 ข้อ</b><small>สั้น ๆ</small></span></button>
-                  <button type="button" class="choiceBtn" data-value="20" aria-pressed="false"><span><b>20 ข้อ</b><small>มาตรฐาน</small></span></button>
-                  <button type="button" class="choiceBtn" data-value="40" aria-pressed="false"><span><b>40 ข้อ</b><small>ทบทวนเต็ม</small></span></button>
+                  <button type="button" class="choiceBtn active" data-value="10" aria-pressed="true"><span><b>10 คำ</b><small>สั้น ๆ</small></span></button>
+                  <button type="button" class="choiceBtn" data-value="20" aria-pressed="false"><span><b>20 คำ</b><small>มาตรฐาน</small></span></button>
+                  <button type="button" class="choiceBtn" data-value="all" aria-pressed="false"><span><b>ครบทุกคำ</b><small>ทุกคำในหมวด</small></span></button>
                 </div>
-                <select id="johnQuizCount" class="settingValue" tabindex="-1" aria-hidden="true"><option value="10" selected>10 ข้อ</option><option value="20">20 ข้อ</option><option value="40">40 ข้อ</option></select>
+                <select id="johnQuizCount" class="settingValue" tabindex="-1" aria-hidden="true"><option value="10" selected>10 คำ</option><option value="20">20 คำ</option><option value="all">ครบทุกคำ</option></select>
               </div>
             </div>
           </div>
@@ -1792,7 +1841,7 @@
         11) กดปุ่ม <b>🎭</b> ระหว่างเล่น เพื่อสลับหน้ากาก AR อย่างรวดเร็ว<br>
         12) โหมดข้อสอบแสดงเฉลยทันที เลือกชุด 40/60 ข้อ และกด <b>■ จบภารกิจ</b> เพื่อดูผลก่อนครบชุดได้<br>
         13) <b>ศัพท์ ป.3–ป.6</b> เลือกชั้นแล้วทำ 40/60/80 ข้อ ส่วน <b>บทเรียน</b> เลือกเรื่อง กด 📖 อ่านบทเรียน แล้วทำแบบทดสอบเรื่องละ 40/60 ข้อ · คณิตศาสตร์มีแนว <b>ASMOPSS</b> ให้เลือกในขั้นแนวข้อสอบ<br>
-        14) เมนู <b>น้องฌอห์น</b> ฝึกคำศัพท์การบ้านจากโรงเรียน เลือกหมวดคำ แล้วเลือกแปลความหมาย หาคำอังกฤษ สะกดคำ ฟังแล้วเลือก หรือฝึกพิมพ์<br><br>
+        14) เมนู <b>น้องฌอห์น</b> ฝึกเขียนคำศัพท์การบ้าน เลือกหมวดคำ เลือกให้โจทย์ขึ้นเป็นภาษาไทยหรืออังกฤษ แล้วเขียนคำภาษาอังกฤษด้วยนิ้ว/Apple Pencil บนไอแพด หรือพิมพ์ด้วยคีย์บอร์ด<br><br>
         <small>หมายเหตุ: คะแนนเสียงวัดจากความตรงของข้อความที่เบราว์เซอร์รู้จำ ส่วนข้อสอบเป็นแบบฝึกที่จัดทำขึ้นเพื่อเตรียมตัว ไม่ใช่ข้อสอบทางการของสถานศึกษาหรือเจ้าของสนามสอบ</small>
       </div>
     </div>
@@ -1812,6 +1861,55 @@
       <div class="lessonReaderFoot">
         <button type="button" class="miniBtn" id="lessonReaderBack">← กลับไปเลือกเรื่อง</button>
         <button type="button" class="quizNext" id="lessonReaderStart">เริ่มทำแบบทดสอบ →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="johnWriter" role="dialog" aria-modal="true" aria-labelledby="jwPrompt">
+    <div class="jwCard" id="jwPlay">
+      <div class="jwTop">
+        <b id="jwCount">1 / 10</b>
+        <span class="jwBar"><i id="jwBar"></i></span>
+        <span class="jwStars" id="jwStars">⭐ 0</span>
+        <button type="button" class="jwBtn" id="jwClose" aria-label="ปิด กลับเมนู">✕</button>
+      </div>
+      <div class="jwQuestion">
+        <small id="jwAsk">เขียนเป็นภาษาอังกฤษ</small>
+        <div class="jwPromptRow"><strong id="jwPrompt"></strong><button type="button" class="jwBtn jwSay" id="jwSay" aria-label="ฟังเสียง">🔊</button></div>
+        <div class="jwLine" id="jwLine" aria-live="polite"></div>
+      </div>
+      <div class="jwTools">
+        <div class="jwModes" role="group" aria-label="วิธีเขียน">
+          <button type="button" class="jwBtn" data-jw-mode="pen" aria-pressed="true">✏️ เขียนด้วยมือ</button>
+          <button type="button" class="jwBtn" data-jw-mode="type" aria-pressed="false">⌨️ พิมพ์</button>
+        </div>
+        <div class="jwPenTools" id="jwPenTools">
+          <button type="button" class="jwBtn" id="jwUndo">↶ ย้อน</button>
+          <button type="button" class="jwBtn" id="jwClear">🗑 ล้าง</button>
+        </div>
+      </div>
+      <div class="jwPad" id="jwPad"><canvas id="jwCanvas" aria-label="ช่องเขียนคำ ใช้นิ้วหรือ Apple Pencil"></canvas><span class="jwPadHint">เขียนบนเส้นด้วยนิ้วหรือ Apple Pencil</span></div>
+      <div class="jwTypeBox" id="jwTypeBox" hidden><input id="jwInput" type="text" lang="en" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="พิมพ์คำภาษาอังกฤษ" placeholder="type here"></div>
+      <div class="jwFoot">
+        <button type="button" class="jwBtn" id="jwHint">💡 ใบ้ทีละตัว</button>
+        <div>
+          <button type="button" class="jwBtn go" id="jwCheck">ตรวจคำตอบ ✓</button>
+          <button type="button" class="jwBtn bad" id="jwMarkWrong" hidden>✕ ยังไม่ถูก</button>
+          <button type="button" class="jwBtn good" id="jwMarkRight" hidden>✓ เขียนถูก</button>
+          <button type="button" class="jwBtn" id="jwRetry" hidden>↻ ลองอีกครั้ง</button>
+          <button type="button" class="jwBtn go" id="jwNext" hidden>ข้อถัดไป →</button>
+        </div>
+      </div>
+    </div>
+    <div class="jwCard jwResult" id="jwResult" hidden>
+      <div class="jwBigStars" id="jwResultStars">⭐⭐⭐</div>
+      <h2 id="jwResultTitle">เก่งมาก!</h2>
+      <p id="jwResultScore"></p>
+      <div class="jwMissed" id="jwMissed"></div>
+      <div class="jwResultBtns">
+        <button type="button" class="jwBtn bad" id="jwRedoMissed">↻ ฝึกคำที่ผิดอีกรอบ</button>
+        <button type="button" class="jwBtn go" id="jwAgain">↻ เล่นอีกครั้ง</button>
+        <button type="button" class="jwBtn" id="jwHome">กลับเมนู</button>
       </div>
     </div>
   </div>
@@ -3420,23 +3518,6 @@
       });
       state.quizItems = picked.map(reshuffleChoices);
       state.quizTitle = `${study?.labels.vocab[state.quizLevel] || 'คำศัพท์'} · ${state.quizItems.length} ข้อ`;
-    }else if(contentType === 'john_homework'){
-      const john = window.AR_JOHN_STUDY;
-      const group = $('#johnGroup').value || 'all', activity = $('#johnActivity').value;
-      state.quizLevel = `john:${group}`;
-      state.quizTrack = activity;
-      const count = Number($('#johnQuizCount').value);
-      const pool = john ? john.itemsFor(john.sets[0].id,group,activity,'speechSynthesis' in window) : [];
-      // หมวดเล็กมีไม่ถึงจำนวนข้อที่เลือก จึงวนทวนซ้ำ โดยไม่ให้คำเดิมติดกัน
-      const picked = [];
-      while(pool.length && picked.length < count){
-        const round = shuffleQuiz(pool);
-        if(picked.length && round.length > 1 && round[0].word === picked[picked.length-1].word) round.push(round.shift());
-        picked.push(...round.slice(0,count-picked.length));
-      }
-      state.quizItems = picked.map(reshuffleChoices);
-      const groupInfo = john?.sets[0].groups.find(item => item.id === group);
-      state.quizTitle = `น้องฌอห์น · ${groupInfo?.title || ''} · ${john?.activities[activity] || ''} · ${state.quizItems.length} ข้อ`;
     }else if(contentType === 'english_lessons'){
       const study = window.AR_ENGLISH_STUDY;
       const topic = study?.topics.find(item => item.id === $('#lessonTopic').value);
@@ -3592,7 +3673,7 @@
   const missionConfig = document.querySelector('.missionConfig');
   const missionLaunch = document.querySelector('.missionLaunch');
   const orbitDrillHead = $('#orbitDrillHead');
-  const orbitalGroups = [...document.querySelectorAll('.contentModeGrid,.englishExamGrid,.vocabGradeGrid,.johnActivityGrid,.quizGradeGrid,.quizTrackGrid,.quizCountGrid,.learningPathGrid,.tenseGrid,#settingsPanelLanguage .choiceGrid,#settingsPanelDuration .choiceGrid,#settingsPanelSpeech .choiceGrid,.themePreview')];
+  const orbitalGroups = [...document.querySelectorAll('.contentModeGrid,.englishExamGrid,.vocabGradeGrid,.johnPromptGrid,.quizGradeGrid,.quizTrackGrid,.quizCountGrid,.learningPathGrid,.tenseGrid,#settingsPanelLanguage .choiceGrid,#settingsPanelDuration .choiceGrid,#settingsPanelSpeech .choiceGrid,.themePreview')];
   const menuLabels = {english:'ภาษาอังกฤษ',math:'คณิตศาสตร์',typing:'ฝึกพิมพ์',power:'ชุดพลัง',john:'น้องฌอห์น'};
   const orbitFlows = {
     english:[
@@ -3614,8 +3695,8 @@
     ],
     john:[
       {panel:'johnField',group:'#johnField .quizOptionGroup:nth-child(1) .choiceGrid',accepts:['johnGroup'],title:'น้องฌอห์น · เลือกหมวดคำศัพท์'},
-      {panel:'johnField',group:'#johnField .quizOptionGroup:nth-child(2) .choiceGrid',accepts:['johnActivity'],title:'เลือกกิจกรรม'},
-      {panel:()=>$('#johnActivity').value === 'typing' ? 'settingsPanelDuration' : 'johnField',group:()=>$('#johnActivity').value === 'typing' ? '#settingsPanelDuration .choiceGrid' : '#johnField .quizOptionGroup:nth-child(3) .choiceGrid',accepts:['johnQuizCount','duration'],title:()=>$('#johnActivity').value === 'typing' ? 'เลือกเวลาเล่น' : 'เลือกจำนวนข้อ',final:true}
+      {panel:'johnField',group:'#johnField .quizOptionGroup:nth-child(2) .choiceGrid',accepts:['johnPrompt'],title:'ให้โจทย์ขึ้นเป็นภาษาอะไร'},
+      {panel:'johnField',group:'#johnField .quizOptionGroup:nth-child(3) .choiceGrid',accepts:['johnQuizCount'],title:'เลือกจำนวนคำ',final:true}
     ],
     power:[
       {panel:'settingsPanelTheme',group:'#settingsPanelTheme .themePreview',accepts:['heroTheme'],title:'เลือกชุดพลัง AR',final:true}
@@ -4001,14 +4082,14 @@
     $('#mathQuizField').hidden = value !== 'math_quiz';
     $('#difficultyField').hidden = tenseMode || quizMode;
     $('#settingsPanelLanguage').hidden = quizMode;
-    $('#settingsPanelDuration').hidden = quizMode && value !== 'john_homework';
+    $('#settingsPanelDuration').hidden = quizMode;
     $('#settingsPanelSpeech').hidden = quizMode;
     const briefings = {
       words:'AI จะสุ่มคำศัพท์ตามระดับ และวางแผนทบทวนคำที่คุณยังจำไม่แม่น',
       exam:'เปิดคลังศัพท์ TOEFL · TOEIC · IELTS · KKU-AELT พร้อมติดตามความแม่นยำ',
       conversations:'ฝึกประโยคสนทนาที่ใช้จริง พิมพ์ให้ถูก แล้วพูดตามเพื่อรับคะแนนเสียง',
       tenses:'เลือกหนึ่งใน 12 Tenses แล้วฝึกจากสถานการณ์ชีวิตประจำวัน Tense ละ 300 ประโยค',
-      john_homework:'การบ้านน้องฌอห์น: เลือกหมวดคำจากใบงานโรงเรียน แล้วฝึกแปลความหมาย หาคำอังกฤษ สะกดคำ ฟังเสียง หรือพิมพ์คำ ทำซ้ำได้ทุกวัน',
+      john_homework:'น้องฌอห์น: เลือกหมวดคำ เลือกให้โจทย์ขึ้นเป็นภาษาไทยหรืออังกฤษ แล้วเขียนคำภาษาอังกฤษบนไอแพด (นิ้วหรือ Apple Pencil) หรือพิมพ์ก็ได้',
       english_vocab:'แบบทดสอบคำศัพท์ ป.3–ป.6 แยกตามชั้น ทั้งแปลความหมาย บอกคำภาษาอังกฤษ และเติมคำในประโยค เลือกทำได้ 40, 60 หรือ 80 ข้อ',
       english_lessons:'เลือกเรื่องที่อยากเรียน อ่านบทเรียนภาษาไทยพร้อมตัวอย่าง แล้วทำแบบทดสอบเรื่องละ 40–60 ข้อ มีเฉลยอธิบายทุกข้อ',
       english_quiz:'ข้อสอบภาษาอังกฤษล้วน 10 ชุด ชุดละ 500 ข้อ ครบ Grammar, Reading, Usage, Conversation และรูปแบบเฉพาะของแต่ละสนามสอบ',
@@ -4138,9 +4219,8 @@
   let lessonReaderMode = 'lesson';
   function updateJohnLaunch(){
     const launch = $('#startBtn');
-    const typing = $('#johnActivity').value === 'typing';
-    launch.querySelector('span').textContent = typing ? 'เริ่มฝึกพิมพ์คำศัพท์' : 'เริ่มทำแบบฝึกหัด';
-    launch.querySelector('b').textContent = typing ? 'TYPE WORDS' : 'START HOMEWORK';
+    launch.querySelector('span').textContent = 'เริ่มฝึกเขียนคำศัพท์';
+    launch.querySelector('b').textContent = 'START WRITING';
   }
   function buildJohnChoices(){
     const grid = $('#johnGroupGrid'), select = $('#johnGroup');
@@ -4170,29 +4250,325 @@
       const rows = words.map(word => `<tr><td>${word.number}</td><td><b lang="en">${johnWordHTML(word)}</b>${word.noteTh ? ` <small>(${escapeHTML(word.noteTh)})</small>` : ''}</td><td>${escapeHTML(word.th)}</td><td><button type="button" class="johnSay" data-say="${escapeHTML(word.en)}" aria-label="ฟังเสียง ${escapeHTML(word.en)}">🔊</button></td></tr>`).join('');
       return `<section class="lessonSection"><h3><span class="lessonNum">${String(index+1).padStart(2,'0')}</span><span>${escapeHTML(group.title)} · ${escapeHTML(group.titleEn)}</span></h3><div class="lessonTableWrap"><table class="lessonTable johnWordTable"><thead><tr><th>#</th><th>English</th><th>คำแปล</th><th>ฟัง</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
     }).join('');
-    $('#lessonReaderBody').innerHTML = `<p class="lessonSummary">ตัวอักษรสีแดงคือเสียงที่ครูให้สังเกต ลองอ่านออกเสียงตาม แล้วกลับไปเลือกกิจกรรมฝึก</p>${sections}`;
+    $('#lessonReaderBody').innerHTML = `<p class="lessonSummary">ตัวอักษรสีแดงคือเสียงที่ครูให้สังเกต ลองอ่านออกเสียงตาม แล้วกลับไปฝึกเขียน</p>${sections}`;
     $('#lessonReaderBody').scrollTop = 0;
     $('#lessonReaderStart').hidden = true;
     $('#lessonReaderBack').textContent = '← กลับไปเลือกหมวดคำ';
     $('#lessonReader').style.display = 'grid';
     setTimeout(() => $('#closeLessonReader').focus(),40);
   }
-  function startJohnTyping(){
-    if(!johnStudy) return;
-    const words = johnStudy.wordsFor(johnStudy.sets[0].id,$('#johnGroup').value || 'all');
+  /* ---------- ฝึกเขียนคำศัพท์: โจทย์ไทยหรืออังกฤษ แล้วเขียนคำอังกฤษบนไอแพด หรือพิมพ์ ---------- */
+  const jw = {words:[],base:[],count:'10',index:0,stars:0,missed:[],prompt:'th',stage:'ask',firstTry:true,hints:0};
+  jw.mode = localStorage.getItem('arJohnWriteMode') || (matchMedia('(pointer:coarse)').matches ? 'pen' : 'type');
+  const jwCanvas = $('#jwCanvas'), jwCtx = jwCanvas.getContext('2d'), jwInput = $('#jwInput');
+  let jwStrokes = [], jwStroke = null, jwPenSeen = false, jwSize = {w:0,h:0};
+
+  const jwNormalize = text => String(text).toLowerCase().replace(/[’‘`]/g,"'").replace(/\s+/g,' ').trim();
+  function jwPickWords(list,count){
     const seen = new Set();
-    const pool = words.filter(word => !seen.has(word.en) && seen.add(word.en)).map(word => ({th:word.th,en:word.en,reviewKey:`word|${word.en}`}));
-    if(!pool.length) return;
-    // ให้น้องเห็นคำภาษาอังกฤษแล้วพิมพ์ตาม โดยไม่เปลี่ยนค่าที่ตั้งไว้ในโหมดฝึกพิมพ์
-    const languageSelect = $('#language');
-    const previous = languageSelect.value;
-    languageSelect.value = 'en';
-    startGame(false,pool);
-    languageSelect.value = previous;
+    const pool = list.filter(word => { const key = `${word.en}|${word.th}`; if(seen.has(key)) return false; seen.add(key); return true; });
+    if(count === 'all') return shuffleQuiz(pool);
+    const total = Number(count) || 10, picked = [];
+    // หมวดเล็กมีคำไม่ถึงจำนวนที่เลือก จึงวนทวนซ้ำ โดยไม่ให้คำเดิมติดกัน
+    while(pool.length && picked.length < total){
+      const round = shuffleQuiz(pool);
+      if(picked.length && round.length > 1 && round[0].en === picked[picked.length-1].en) round.push(round.shift());
+      picked.push(...round.slice(0,total-picked.length));
+    }
+    return picked;
   }
+  // โจทย์ภาษาไทยรับทุกคำที่มีคำแปลเดียวกัน
+  function jwAccepted(word){
+    if(jw.prompt === 'en') return [word.en];
+    return [...new Set(johnStudy.sets[0].words.filter(other => other.th === word.th).map(other => other.en))];
+  }
+  const jwBlanks = (text,shown) => [...text].map((char,index) => /[a-z]/i.test(char) ? (index < shown ? escapeHTML(char) : '_') : char === ' ' ? '&nbsp;' : escapeHTML(char)).join(' ');
+  function jwAnswerHTML(word,typed=''){
+    const attempt = jwNormalize(typed);
+    const letters = [...word.en].map((char,index) => attempt && attempt[index] !== char.toLowerCase() ? `<mark>${escapeHTML(char)}</mark>` : escapeHTML(char)).join('');
+    return `${letters}<small>${escapeHTML(word.th)}${attempt ? ` · น้องเขียนว่า “${escapeHTML(typed.trim())}”` : ''}</small>`;
+  }
+
+  function jwSetStage(stage){
+    jw.stage = stage;
+    const show = (id,visible) => { $(id).hidden = !visible; };
+    show('#jwHint',stage === 'ask' && jw.prompt === 'th');
+    show('#jwCheck',stage === 'ask' || stage === 'wrong');
+    $('#jwCheck').textContent = stage === 'wrong' ? 'ตรวจอีกครั้ง ✓' : 'ตรวจคำตอบ ✓';
+    show('#jwMarkWrong',stage === 'review');
+    show('#jwMarkRight',stage === 'review');
+    show('#jwRetry',stage === 'penWrong');
+    show('#jwNext',stage === 'wrong' || stage === 'penWrong' || stage === 'done');
+    $('#jwNext').textContent = jw.index === jw.words.length-1 ? 'ดูผลคะแนน →' : 'ข้อถัดไป →';
+  }
+  function jwShowLine(html,tone=''){
+    const line = $('#jwLine');
+    line.className = `jwLine${tone ? ` ${tone}` : ''}`;
+    line.innerHTML = html;
+  }
+  function jwShowQuestion(){
+    const word = jw.words[jw.index];
+    if(!word){ jwFinish(); return; }
+    jw.firstTry = true;
+    jw.hints = 0;
+    $('#jwCount').textContent = `${jw.index+1} / ${jw.words.length}`;
+    $('#jwBar').style.width = `${jw.index/jw.words.length*100}%`;
+    $('#jwStars').textContent = `⭐ ${jw.stars}`;
+    const prompt = $('#jwPrompt');
+    if(jw.prompt === 'en'){
+      prompt.lang = 'en';
+      prompt.innerHTML = escapeHTML(word.label);
+      $('#jwAsk').textContent = 'ดูคำนี้ แล้วเขียนตามให้ถูกต้อง';
+      jwShowLine(`<small>แปลว่า ${escapeHTML(word.th)}</small>`);
+    }else{
+      prompt.lang = 'th';
+      prompt.innerHTML = `${escapeHTML(word.th)}${word.noteTh ? ` <em>(${escapeHTML(word.noteTh)})</em>` : ''}`;
+      $('#jwAsk').textContent = 'คำนี้ภาษาอังกฤษเขียนว่าอะไร';
+      jwShowLine(jwBlanks(word.en,0));
+    }
+    jwInput.value = '';
+    jwInput.className = '';
+    jwClearPad();
+    jwSetStage('ask');
+    if(jw.prompt === 'en') setTimeout(() => { if(jw.words[jw.index] === word) speakTranslation(word.en,'en',true); },250);
+    if(jw.mode === 'type') setTimeout(() => jwInput.focus(),60);
+  }
+  function jwMarkCorrect(){
+    const word = jw.words[jw.index];
+    if(jw.firstTry) jw.stars++;
+    $('#jwStars').textContent = `⭐ ${jw.stars}`;
+    jwShowLine(`✓ ${escapeHTML(word.en)}<small>${jw.firstTry ? 'เก่งมาก! ได้ 1 ดาว' : 'ถูกแล้ว! ครั้งหน้าลองให้ถูกตั้งแต่ครั้งแรกนะ'}</small>`,'good');
+    beep(820,.09,'triangle',.045);
+    speakTranslation(word.en,'en',true);
+    jwSetStage('done');
+    (jw.mode === 'type' ? jwInput : $('#jwNext')).focus();
+  }
+  function jwMarkMissed(){
+    const word = jw.words[jw.index];
+    jw.firstTry = false;
+    if(!jw.missed.includes(word)) jw.missed.push(word);
+    beep(190,.13,'sawtooth',.035);
+  }
+  function jwCheck(){
+    const word = jw.words[jw.index];
+    if(!word) return;
+    if(jw.mode === 'type'){
+      const value = jwNormalize(jwInput.value);
+      if(!value){ toast('พิมพ์คำภาษาอังกฤษก่อนนะ'); jwInput.focus(); return; }
+      if(jwAccepted(word).some(answer => jwNormalize(answer) === value)){
+        jwInput.className = 'good';
+        jwMarkCorrect();
+        return;
+      }
+      jwMarkMissed();
+      jwInput.className = 'bad';
+      jwShowLine(jwAnswerHTML(word,jwInput.value),'bad');
+      speakTranslation(word.en,'en',true);
+      jwSetStage('wrong');
+      jwInput.select();
+      return;
+    }
+    if(!jwStrokes.length){ toast('เขียนคำบนช่องก่อนนะ'); return; }
+    // เขียนด้วยมือ: เปิดเฉลยให้เทียบ แล้วให้น้องหรือผู้ปกครองกดว่าถูกหรือไม่
+    jwShowLine(`${escapeHTML(word.en)}<small>เทียบกับที่เขียน ถูกไหม?</small>`);
+    speakTranslation(word.en,'en',true);
+    jwSetStage('review');
+  }
+  function jwNextQuestion(){
+    jw.index++;
+    if(jw.index >= jw.words.length) jwFinish(); else jwShowQuestion();
+  }
+  function jwFinish(){
+    const total = jw.words.length, ratio = total ? jw.stars/total : 0;
+    $('#jwBar').style.width = '100%';
+    $('#jwResultStars').textContent = ratio >= .9 ? '⭐⭐⭐' : ratio >= .6 ? '⭐⭐' : '⭐';
+    $('#jwResultTitle').textContent = ratio >= .9 ? 'เก่งมาก น้องฌอห์น!' : ratio >= .6 ? 'ดีมากเลย!' : 'สู้ ๆ นะ ฝึกอีกนิดเดียว';
+    $('#jwResultScore').textContent = `ได้ ${jw.stars} ดาว จาก ${total} คำ`;
+    $('#jwMissed').innerHTML = jw.missed.length
+      ? jw.missed.map(word => `<button type="button" data-say="${escapeHTML(word.en)}">🔊 <b lang="en">${escapeHTML(word.en)}</b> ${escapeHTML(word.th)}</button>`).join('')
+      : '';
+    $('#jwRedoMissed').hidden = !jw.missed.length;
+    $('#jwPlay').hidden = true;
+    $('#jwResult').hidden = false;
+    beep(ratio >= .6 ? 980 : 520,.16,'triangle',.045);
+    $('#jwAgain').focus();
+  }
+  function jwApplyMode(){
+    const pen = jw.mode === 'pen';
+    document.querySelectorAll('[data-jw-mode]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.jwMode === jw.mode)));
+    $('#jwPad').hidden = !pen;
+    $('#jwPenTools').hidden = !pen;
+    $('#jwTypeBox').hidden = pen;
+    if(pen) requestAnimationFrame(jwResize);
+  }
+  function jwRun(words){
+    jw.words = words;
+    jw.index = 0;
+    jw.stars = 0;
+    jw.missed = [];
+    $('#jwResult').hidden = true;
+    $('#jwPlay').hidden = false;
+    jwApplyMode();
+    jwShowQuestion();
+  }
+  function openJohnWriter(){
+    if(!johnStudy){ toast('ไม่พบคำศัพท์การบ้าน กรุณารีเฟรชหน้า'); return; }
+    jw.prompt = $('#johnPrompt').value === 'en' ? 'en' : 'th';
+    jw.base = johnStudy.wordsFor(johnStudy.sets[0].id,$('#johnGroup').value || 'all');
+    jw.count = $('#johnQuizCount').value;
+    const words = jwPickWords(jw.base,jw.count);
+    if(!words.length){ toast('หมวดนี้ยังไม่มีคำศัพท์'); return; }
+    $('#johnWriter').style.display = 'grid';
+    jwRun(words);
+  }
+  function closeJohnWriter(){
+    $('#johnWriter').style.display = 'none';
+    if('speechSynthesis' in window) speechSynthesis.cancel();
+    $('#startBtn')?.focus();
+  }
+
+  // ช่องเขียนด้วยมือ: กระดาษเส้นแบบสมุดคัดลายมือ รองรับนิ้วและ Apple Pencil
+  function jwResize(){
+    const rect = $('#jwPad').getBoundingClientRect();
+    if(!rect.width || !rect.height) return;
+    const ratio = Math.min(window.devicePixelRatio || 1,3);
+    jwSize = {w:rect.width,h:rect.height};
+    jwCanvas.width = Math.round(rect.width*ratio);
+    jwCanvas.height = Math.round(rect.height*ratio);
+    jwCtx.setTransform(ratio,0,0,ratio,0,0);
+    jwRedraw();
+  }
+  function jwBand(){
+    const height = Math.min(jwSize.h*.78,260);
+    return {top:(jwSize.h-height)/2,height};
+  }
+  function jwRedraw(){
+    const {w,h} = jwSize;
+    jwCtx.clearRect(0,0,w,h);
+    const band = jwBand();
+    const line = (y,color,width,dash=[]) => {
+      jwCtx.beginPath();
+      jwCtx.setLineDash(dash);
+      jwCtx.strokeStyle = color;
+      jwCtx.lineWidth = width;
+      jwCtx.moveTo(10,y);
+      jwCtx.lineTo(w-10,y);
+      jwCtx.stroke();
+    };
+    line(band.top,'rgba(70,120,220,.45)',1.5);
+    line(band.top+band.height*.36,'rgba(70,120,220,.4)',1.5,[10,8]);
+    line(band.top+band.height*.72,'rgba(220,70,90,.65)',2);
+    line(band.top+band.height,'rgba(70,120,220,.3)',1.5);
+    jwCtx.setLineDash([]);
+    jwStrokes.forEach(jwDrawStroke);
+  }
+  const jwInkWidth = () => Math.max(3.5,jwBand().height*.035);
+  function jwDrawStroke(stroke){
+    const points = stroke.points.map(point => ({x:point.x*jwSize.w,y:point.y*jwSize.h}));
+    jwCtx.strokeStyle = jwCtx.fillStyle = '#16306e';
+    jwCtx.lineWidth = jwInkWidth();
+    jwCtx.lineCap = jwCtx.lineJoin = 'round';
+    if(points.length === 1){
+      jwCtx.beginPath();
+      jwCtx.arc(points[0].x,points[0].y,jwCtx.lineWidth/2,0,Math.PI*2);
+      jwCtx.fill();
+      return;
+    }
+    jwCtx.beginPath();
+    jwCtx.moveTo(points[0].x,points[0].y);
+    for(let index=1;index<points.length-1;index++){
+      const mid = {x:(points[index].x+points[index+1].x)/2,y:(points[index].y+points[index+1].y)/2};
+      jwCtx.quadraticCurveTo(points[index].x,points[index].y,mid.x,mid.y);
+    }
+    const last = points[points.length-1];
+    jwCtx.lineTo(last.x,last.y);
+    jwCtx.stroke();
+  }
+  function jwPoint(event){
+    const rect = jwCanvas.getBoundingClientRect();
+    return {x:(event.clientX-rect.left)/rect.width,y:(event.clientY-rect.top)/rect.height};
+  }
+  function jwClearPad(){
+    jwStrokes = [];
+    jwStroke = null;
+    if(jwSize.w) jwRedraw();
+  }
+  jwCanvas.addEventListener('pointerdown',event => {
+    if(event.pointerType === 'pen') jwPenSeen = true;
+    else if(event.pointerType === 'touch' && jwPenSeen) return; // วางฝ่ามือขณะใช้ Apple Pencil ไม่เป็นเส้น
+    if(jwStroke) return;
+    event.preventDefault();
+    jwCanvas.setPointerCapture?.(event.pointerId);
+    jwStroke = {id:event.pointerId,points:[jwPoint(event)]};
+    jwStrokes.push(jwStroke);
+    jwDrawStroke(jwStroke);
+  });
+  jwCanvas.addEventListener('pointermove',event => {
+    if(!jwStroke || event.pointerId !== jwStroke.id) return;
+    event.preventDefault();
+    const events = event.getCoalescedEvents?.() || [];
+    (events.length ? events : [event]).forEach(item => jwStroke.points.push(jwPoint(item)));
+    jwRedraw();
+  });
+  const jwEndStroke = event => { if(jwStroke && event.pointerId === jwStroke.id) jwStroke = null; };
+  jwCanvas.addEventListener('pointerup',jwEndStroke);
+  jwCanvas.addEventListener('pointercancel',jwEndStroke);
+  jwCanvas.addEventListener('touchstart',event => event.preventDefault(),{passive:false});
+  window.addEventListener('resize',() => { if($('#johnWriter').style.display === 'grid' && jw.mode === 'pen') jwResize(); });
+
+  document.querySelectorAll('[data-jw-mode]').forEach(button => button.addEventListener('click',() => {
+    if(jw.mode === button.dataset.jwMode) return;
+    jw.mode = button.dataset.jwMode;
+    localStorage.setItem('arJohnWriteMode',jw.mode);
+    jwApplyMode();
+    if(jw.stage !== 'ask') jwShowQuestion();
+    else if(jw.mode === 'type') jwInput.focus();
+  }));
+  $('#jwUndo').addEventListener('click',() => { jwStrokes.pop(); jwRedraw(); });
+  $('#jwClear').addEventListener('click',jwClearPad);
+  $('#jwSay').addEventListener('click',() => {
+    const word = jw.words[jw.index];
+    if(!word) return;
+    if(jw.prompt === 'en' || jw.stage !== 'ask') speakTranslation(word.en,'en',true);
+    else speakTranslation(word.th,'th',true);
+  });
+  $('#jwHint').addEventListener('click',() => {
+    const word = jw.words[jw.index];
+    if(!word) return;
+    jw.hints = Math.min(jw.hints+1,Math.max(1,word.en.length-1));
+    jwShowLine(jwBlanks(word.en,jw.hints));
+  });
+  $('#jwCheck').addEventListener('click',jwCheck);
+  $('#jwMarkRight').addEventListener('click',() => { jwMarkCorrect(); });
+  $('#jwMarkWrong').addEventListener('click',() => {
+    jwMarkMissed();
+    $('#jwLine').classList.add('bad');
+    jwSetStage('penWrong');
+  });
+  $('#jwRetry').addEventListener('click',() => {
+    jwClearPad();
+    $('#jwLine').className = 'jwLine';
+    jwSetStage('ask');
+  });
+  $('#jwNext').addEventListener('click',jwNextQuestion);
+  jwInput.addEventListener('keydown',event => {
+    if(event.key !== 'Enter' || event.isComposing) return;
+    event.preventDefault();
+    if(jw.stage === 'done') jwNextQuestion();
+    else jwCheck();
+  });
+  jwInput.addEventListener('input',() => { if(jw.stage === 'wrong') jwInput.className = ''; });
+  $('#jwClose').addEventListener('click',closeJohnWriter);
+  $('#jwHome').addEventListener('click',closeJohnWriter);
+  $('#jwAgain').addEventListener('click',() => jwRun(jwPickWords(jw.base,jw.count)));
+  $('#jwRedoMissed').addEventListener('click',() => jwRun(shuffleQuiz(jw.missed)));
+  $('#jwMissed').addEventListener('click',event => {
+    const button = event.target.closest('[data-say]');
+    if(button) speakTranslation(button.dataset.say,'en',true);
+  });
+
   buildJohnChoices();
   $('#johnWordsBtn').addEventListener('click',openJohnWords);
-  $('#johnActivity').addEventListener('change',updateJohnLaunch);
   $('#lessonReaderBody').addEventListener('click',event => {
     const button = event.target.closest('[data-say]');
     if(button) speakTranslation(button.dataset.say,'en',true);
@@ -4303,7 +4679,7 @@
   activateMainMenu('english',false,false);
 
   $('#startBtn').onclick = () => {
-    if($('#contentType').value === 'john_homework' && $('#johnActivity').value === 'typing') return startJohnTyping();
+    if($('#contentType').value === 'john_homework') return openJohnWriter();
     return isQuizType() ? startQuiz() : startGame(false);
   };
   $('#demoBtn').onclick = () => startGame(true);
@@ -4409,7 +4785,10 @@
   };
 
   document.addEventListener('keydown', event => {
-    if(event.key === 'Escape' && $('#lessonReader').style.display === 'grid'){
+    if(event.key === 'Escape' && $('#johnWriter').style.display === 'grid'){
+      event.preventDefault();
+      closeJohnWriter();
+    }else if(event.key === 'Escape' && $('#lessonReader').style.display === 'grid'){
       event.preventDefault();
       closeLessonReader();
     }else if(event.key === 'Escape' && ui.library.style.display === 'grid'){
