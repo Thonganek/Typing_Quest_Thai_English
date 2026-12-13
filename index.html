@@ -1198,16 +1198,16 @@
   .lessonNote{margin:4px 0 0;color:#7fa3b0;font-size:12px}
   @media(max-width:600px){.lessonExamples li{grid-template-columns:1fr}.lessonReaderFoot{padding:10px 12px}.lessonReaderFoot .quizNext{min-width:0;flex:1}.lessonReaderModal .lessonReaderBody{font-size:14px}}
 
-  #englishLessonField .quizSetupGrid,#englishLessonField .quizOptionGroup{min-height:0}
-  #englishLessonField .lessonTopicGroup{display:flex;flex-direction:column;min-height:0}
-  #englishLessonField .lessonTopicGrid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));align-content:start;gap:7px;width:100%;height:100%;min-height:0;overflow-y:auto;padding:2px 6px 8px 2px;scrollbar-width:thin;scrollbar-color:rgba(94,225,255,.4) transparent}
+  :is(#englishLessonField,#johnField) .quizSetupGrid,:is(#englishLessonField,#johnField) .quizOptionGroup{min-height:0}
+  :is(#englishLessonField,#johnField) .lessonTopicGroup{display:flex;flex-direction:column;min-height:0}
+  :is(#englishLessonField,#johnField) .lessonTopicGrid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));align-content:start;gap:7px;width:100%;height:100%;min-height:0;overflow-y:auto;padding:2px 6px 8px 2px;scrollbar-width:thin;scrollbar-color:rgba(94,225,255,.4) transparent}
   #englishLessonField .lessonGroupHead{grid-column:1/-1;margin:8px 0 0;color:#69eaff;font:900 11px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.08em}
   #englishLessonField .lessonGroupHead:first-child{margin-top:0}
-  #englishLessonField .lessonTopicGrid .choiceBtn{display:grid!important;grid-template-columns:42px minmax(0,1fr);align-items:center;gap:9px;min-height:58px!important;padding:8px 10px!important;text-align:left;transform:none!important;opacity:1!important}
-  #englishLessonField .lessonTopicGrid .choiceBtn .choiceIcon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:rgba(87,231,255,.12);color:#9ff3ff;font:900 12px/1 ui-monospace,Consolas,monospace;overflow:hidden}
-  #englishLessonField .lessonTopicGrid .choiceBtn b{display:block;font-size:13px!important;line-height:1.25;white-space:normal}
-  #englishLessonField .lessonTopicGrid .choiceBtn small{display:block;font-size:10px!important;line-height:1.25;white-space:normal;opacity:.8}
-  #englishLessonField .lessonTopicGrid .choiceBtn::after{display:none!important}
+  :is(#englishLessonField,#johnField) .lessonTopicGrid .choiceBtn{display:grid!important;grid-template-columns:42px minmax(0,1fr);align-items:center;gap:9px;min-height:58px!important;padding:8px 10px!important;text-align:left;transform:none!important;opacity:1!important}
+  :is(#englishLessonField,#johnField) .lessonTopicGrid .choiceBtn .choiceIcon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:rgba(87,231,255,.12);color:#9ff3ff;font:900 12px/1 ui-monospace,Consolas,monospace;overflow:hidden}
+  :is(#englishLessonField,#johnField) .lessonTopicGrid .choiceBtn b{display:block;font-size:13px!important;line-height:1.25;white-space:normal}
+  :is(#englishLessonField,#johnField) .lessonTopicGrid .choiceBtn small{display:block;font-size:10px!important;line-height:1.25;white-space:normal;opacity:.8}
+  :is(#englishLessonField,#johnField) .lessonTopicGrid .choiceBtn::after{display:none!important}
   #englishLessonField .lessonStartGroup{display:flex;flex-direction:column;justify-content:center;gap:12px}
   .lessonBrief{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px 14px;align-items:start;padding:16px;border:1px solid rgba(102,226,255,.22);border-radius:18px;background:linear-gradient(145deg,rgba(41,205,238,.14),rgba(76,251,191,.05))}
   .lessonBriefIcon{display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#57e7ff,#76ffc1);color:#06151e;font:900 16px/1 ui-monospace,Consolas,monospace}
@@ -1219,7 +1219,27 @@
   #englishLessonField .lessonCountGrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;height:auto!important}
   #englishLessonField .lessonCountGrid .choiceBtn{min-height:56px!important;transform:none!important;opacity:1!important}
   #englishLessonField .lessonCountGrid .choiceBtn::after{display:none!important}
-  @media(max-width:600px){#englishLessonField .lessonTopicGrid{grid-template-columns:1fr}.lessonBrief{grid-template-columns:48px minmax(0,1fr);padding:12px}.lessonBriefIcon{width:48px;height:48px;font-size:13px}.lessonBrief h3{font-size:15px}}
+  @media(max-width:600px){:is(#englishLessonField,#johnField) .lessonTopicGrid{grid-template-columns:1fr}.lessonBrief{grid-template-columns:48px minmax(0,1fr);padding:12px}.lessonBriefIcon{width:48px;height:48px;font-size:13px}.lessonBrief h3{font-size:15px}}
+
+  /* Five-node main orbit (pentagon) with the น้องฌอห์น homework menu */
+  .mainModeNav .mainModeBtn[data-main-menu="english"]{left:50%;top:7%}
+  .mainModeNav .mainModeBtn[data-main-menu="math"]{left:91%;top:37%}
+  .mainModeNav .mainModeBtn[data-main-menu="typing"]{left:75%;top:85%}
+  .mainModeNav .mainModeBtn[data-main-menu="john"]{left:25%;top:85%;--node-rgb:118,255,154}
+  .mainModeNav .mainModeBtn[data-main-menu="power"]{left:9%;top:37%}
+  .johnHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
+  .johnHead small{display:block;color:#76ff9a;font:900 10px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.06em}
+  .johnHead b{color:#fff;font-size:14px}
+  .johnWordsBtn{min-height:38px;padding:0 14px;font-size:13px;flex:0 0 auto}
+  #johnField .lessonTopicGrid{height:auto;flex:1}
+  .quizSpeak{display:inline-flex;align-items:center;gap:6px;margin:-4px 0 12px;padding:9px 16px;border:1px solid rgba(118,255,154,.55);border-radius:12px;background:rgba(118,255,154,.12);color:#c9ffd8;font-size:15px;font-weight:900;cursor:pointer}
+  .quizSpeak[hidden]{display:none}
+  .quizSpeak:hover,.quizSpeak:focus-visible{background:rgba(118,255,154,.24);color:#fff}
+  .johnWordTable td:first-child{width:44px;color:#7fa3b0}
+  .johnWordTable td b{color:#9dffd2;font-size:16px}
+  .johnWordTable mark{background:none;color:#ff7b8f;font-weight:900}
+  .johnSay{min-width:40px;height:34px;border:1px solid rgba(118,255,154,.45);border-radius:10px;background:rgba(118,255,154,.1);color:#fff;cursor:pointer}
+  @media(max-width:600px){.johnHead{flex-direction:column;align-items:stretch}.johnWordsBtn{width:100%}}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
 </head>
@@ -1316,6 +1336,7 @@
         <div class="quizProgress" aria-hidden="true"><i id="quizProgressBar"></i></div>
       </div>
       <h2 class="quizQuestion" id="quizQuestion">คำถาม</h2>
+      <button class="quizSpeak" id="quizSpeakBtn" type="button" hidden>🔊 ฟังอีกครั้ง</button>
       <div class="quizAnswers" id="quizAnswers" role="group" aria-label="ตัวเลือกคำตอบ"></div>
       <div class="quizFeedback" id="quizFeedback" role="status" aria-live="polite">เลือกคำตอบที่ถูกต้องที่สุด</div>
       <div class="quizActions"><button class="quizNext" id="quizNextBtn" type="button" hidden>ข้อถัดไป →</button></div>
@@ -1392,7 +1413,7 @@
           <div class="readyLight"><i></i> AI พร้อมปฏิบัติการ</div>
         </div>
         <div class="chips">
-          <span class="chip">5,000 ENGLISH QUESTIONS</span><span class="chip">VOCAB TESTS P.3–P.6</span><span class="chip">ENGLISH LESSONS</span><span class="chip">ASMOPSS MATH</span><span class="chip">1,500 WORDS</span><span class="chip">500 CONVERSATIONS</span><span class="chip">3,600 TENSE SENTENCES</span>
+          <span class="chip">5,000 ENGLISH QUESTIONS</span><span class="chip">VOCAB TESTS P.3–P.6</span><span class="chip">ENGLISH LESSONS</span><span class="chip">ASMOPSS MATH</span><span class="chip">JOHN'S HOMEWORK</span><span class="chip">1,500 WORDS</span><span class="chip">500 CONVERSATIONS</span><span class="chip">3,600 TENSE SENTENCES</span>
           <span class="chip">PALM POWER</span><span class="chip">VOICE SCORE</span>
         </div>
 
@@ -1400,9 +1421,10 @@
         <nav class="mainModeNav" role="tablist" aria-label="เมนูหลัก">
           <svg class="mainOrbitLinks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             <line data-link-menu="english" x1="50" y1="50" x2="50" y2="7"></line>
-            <line data-link-menu="math" x1="50" y1="50" x2="93" y2="50"></line>
-            <line data-link-menu="typing" x1="50" y1="50" x2="50" y2="93"></line>
-            <line data-link-menu="power" x1="50" y1="50" x2="7" y2="50"></line>
+            <line data-link-menu="math" x1="50" y1="50" x2="91" y2="37"></line>
+            <line data-link-menu="typing" x1="50" y1="50" x2="75" y2="85"></line>
+            <line data-link-menu="john" x1="50" y1="50" x2="25" y2="85"></line>
+            <line data-link-menu="power" x1="50" y1="50" x2="9" y2="37"></line>
           </svg>
           <div class="mainHologram" aria-hidden="true">
             <div class="holoBeam"></div>
@@ -1437,6 +1459,7 @@
           <button type="button" class="mainModeBtn" id="mainMenuMath" data-main-menu="math" role="tab" aria-selected="false" aria-controls="mathQuizField"><span class="mainModeIcon">Σ</span><span><b>คณิตศาสตร์</b><small>ป.3–ม.3 · 3,500 ข้อ · ASMOPSS</small></span></button>
           <button type="button" class="mainModeBtn" id="mainMenuTyping" data-main-menu="typing" role="tab" aria-selected="false" aria-controls="settingsPanelContent"><span class="mainModeIcon">⌨</span><span><b>ฝึกพิมพ์</b><small>คำศัพท์ · บทสนทนา · 12 Tenses</small></span></button>
           <button type="button" class="mainModeBtn" id="mainMenuPower" data-main-menu="power" role="tab" aria-selected="false" aria-controls="settingsPanelTheme"><span class="mainModeIcon">◇</span><span><b>ชุดพลัง</b><small>เลือกฮีโร่และพลัง AR</small></span></button>
+          <button type="button" class="mainModeBtn" id="mainMenuJohn" data-main-menu="john" role="tab" aria-selected="false" aria-controls="johnField"><span class="mainModeIcon">ฌ</span><span><b>น้องฌอห์น</b><small>การบ้านคำศัพท์ · ฝึกทุกวัน</small></span></button>
         </nav>
 
         <div class="config missionConfig">
@@ -1464,6 +1487,7 @@
                 <button type="button" class="choiceBtn active" data-subject="english" data-value="english_quiz" aria-pressed="true"><span class="choiceIcon">?</span><span><b>ข้อสอบอังกฤษ</b><small>10 ชุด · 5,000 ข้อ</small></span></button>
                 <button type="button" class="choiceBtn" data-subject="english" data-value="english_vocab" aria-pressed="false"><span class="choiceIcon">ABC</span><span><b>ศัพท์ ป.3–ป.6</b><small id="vocabModeHint">แบบทดสอบคำศัพท์ · 40–80 ข้อ</small></span></button>
                 <button type="button" class="choiceBtn" data-subject="english" data-value="english_lessons" aria-pressed="false"><span class="choiceIcon">📖</span><span><b>บทเรียน</b><small id="lessonModeHint">เรียนทีละเรื่อง · เรื่องละ 60 ข้อ</small></span></button>
+                <button type="button" class="choiceBtn" data-subject="english" data-value="john_homework" aria-pressed="false"><span class="choiceIcon">ฌ</span><span><b>การบ้านน้องฌอห์น</b><small>คำศัพท์จากโรงเรียน</small></span></button>
                 <button type="button" class="choiceBtn" data-subject="english" data-value="words" aria-pressed="false"><span class="choiceIcon">Aa</span><span><b>ฝึกคำศัพท์</b><small>1,500 คำ</small></span></button>
                 <button type="button" class="choiceBtn" data-subject="english" data-value="exam" aria-pressed="false"><span class="choiceIcon">◎</span><span><b>ศัพท์สอบ</b><small>1,000 คำ</small></span></button>
                 <button type="button" class="choiceBtn" data-subject="english" data-value="conversations" aria-pressed="false"><span class="choiceIcon">◌◌</span><span><b>บทสนทนา</b><small>500 ประโยค</small></span></button>
@@ -1475,6 +1499,7 @@
               <option value="english_quiz" selected>ข้อสอบภาษาอังกฤษ · 10 ชุด · ชุดละ 500 ข้อ</option>
               <option value="english_vocab">แบบทดสอบคำศัพท์ ป.3–ป.6</option>
               <option value="english_lessons">บทเรียนภาษาอังกฤษ + แบบทดสอบรายเรื่อง</option>
+              <option value="john_homework">การบ้านน้องฌอห์น</option>
               <option value="words">คำศัพท์ 1,500 คำ</option>
               <option value="exam">ศัพท์สอบ TOEFL · TOEIC · IELTS · KKU-AELT 1,000 คำ</option>
               <option value="conversations">บทสนทนา 500 ประโยค</option>
@@ -1559,6 +1584,38 @@
                   <button type="button" class="choiceBtn" data-value="60" aria-pressed="false"><span><b>60 ข้อ</b><small>ครบทุกข้อของเรื่องนี้</small></span></button>
                 </div>
                 <select id="lessonQuizCount" class="settingValue" tabindex="-1" aria-hidden="true"><option value="40" selected>40 ข้อ</option><option value="60">60 ข้อ</option></select>
+              </div>
+            </div>
+          </div>
+          <div class="field wide missionPanel missionSubPanel quizSetupPanel lessonSetupPanel" data-settings-panel="content" data-main-section="john" id="johnField" role="tabpanel" aria-labelledby="mainMenuJohn" hidden>
+            <label><span>ฌ</span> แบบฝึกการบ้านน้องฌอห์น · คำศัพท์จากใบงานโรงเรียน</label>
+            <div class="quizSetupGrid englishSetup">
+              <div class="quizOptionGroup lessonTopicGroup">
+                <label id="johnGroupLabel"><span>WORDS</span> เลือกหมวดคำศัพท์</label>
+                <div class="johnHead"><div><small id="johnSetTitle">การบ้าน</small><b>เลือกหมวดคำที่จะฝึก</b></div><button type="button" class="lessonReadBtn johnWordsBtn" id="johnWordsBtn">📖 ดูคำศัพท์ + ฟังเสียง</button></div>
+                <div class="choiceGrid lessonTopicGrid johnGroupGrid" id="johnGroupGrid" data-select="johnGroup" role="group" aria-labelledby="johnGroupLabel"></div>
+                <select id="johnGroup" class="settingValue" tabindex="-1" aria-hidden="true"></select>
+              </div>
+              <div class="quizOptionGroup">
+                <label id="johnActivityLabel"><span>PLAY</span> เลือกกิจกรรม</label>
+                <div class="choiceGrid johnActivityGrid" data-select="johnActivity" role="group" aria-labelledby="johnActivityLabel">
+                  <button type="button" class="choiceBtn active" data-value="meaning" aria-pressed="true"><span class="choiceIcon">ก</span><span><b>แปลความหมาย</b><small>อังกฤษ → ไทย</small></span></button>
+                  <button type="button" class="choiceBtn" data-value="english" aria-pressed="false"><span class="choiceIcon">A</span><span><b>หาคำอังกฤษ</b><small>ไทย → อังกฤษ</small></span></button>
+                  <button type="button" class="choiceBtn" data-value="spelling" aria-pressed="false"><span class="choiceIcon">a_c</span><span><b>สะกดคำ</b><small>เติมตัวอักษร</small></span></button>
+                  <button type="button" class="choiceBtn" data-value="listen" aria-pressed="false"><span class="choiceIcon">🔊</span><span><b>ฟังแล้วเลือก</b><small>ฟังเสียงคำศัพท์</small></span></button>
+                  <button type="button" class="choiceBtn" data-value="mixed" aria-pressed="false"><span class="choiceIcon">★</span><span><b>ผสมทุกแบบ</b><small>ทบทวนรวม</small></span></button>
+                  <button type="button" class="choiceBtn" data-value="typing" aria-pressed="false"><span class="choiceIcon">⌨</span><span><b>ฝึกพิมพ์คำ</b><small>เกมพิมพ์คำศัพท์</small></span></button>
+                </div>
+                <select id="johnActivity" class="settingValue" tabindex="-1" aria-hidden="true"><option value="meaning" selected>แปลความหมาย</option><option value="english">หาคำอังกฤษ</option><option value="spelling">สะกดคำ</option><option value="listen">ฟังแล้วเลือก</option><option value="mixed">ผสมทุกแบบ</option><option value="typing">ฝึกพิมพ์คำ</option></select>
+              </div>
+              <div class="quizOptionGroup">
+                <label id="johnCountLabel"><span>SET</span> เลือกจำนวนข้อ</label>
+                <div class="choiceGrid quizCountGrid" data-select="johnQuizCount" role="group" aria-labelledby="johnCountLabel">
+                  <button type="button" class="choiceBtn active" data-value="10" aria-pressed="true"><span><b>10 ข้อ</b><small>สั้น ๆ</small></span></button>
+                  <button type="button" class="choiceBtn" data-value="20" aria-pressed="false"><span><b>20 ข้อ</b><small>มาตรฐาน</small></span></button>
+                  <button type="button" class="choiceBtn" data-value="40" aria-pressed="false"><span><b>40 ข้อ</b><small>ทบทวนเต็ม</small></span></button>
+                </div>
+                <select id="johnQuizCount" class="settingValue" tabindex="-1" aria-hidden="true"><option value="10" selected>10 ข้อ</option><option value="20">20 ข้อ</option><option value="40">40 ข้อ</option></select>
               </div>
             </div>
           </div>
@@ -1734,7 +1791,8 @@
         10) ในโหมด <b>ไม่จับเวลา</b> กด <b>■ จบภารกิจ</b> เมื่อต้องการดูผลสรุปและ WPM จากเวลาที่ฝึกจริง<br>
         11) กดปุ่ม <b>🎭</b> ระหว่างเล่น เพื่อสลับหน้ากาก AR อย่างรวดเร็ว<br>
         12) โหมดข้อสอบแสดงเฉลยทันที เลือกชุด 40/60 ข้อ และกด <b>■ จบภารกิจ</b> เพื่อดูผลก่อนครบชุดได้<br>
-        13) <b>ศัพท์ ป.3–ป.6</b> เลือกชั้นแล้วทำ 40/60/80 ข้อ ส่วน <b>บทเรียน</b> เลือกเรื่อง กด 📖 อ่านบทเรียน แล้วทำแบบทดสอบเรื่องละ 40/60 ข้อ · คณิตศาสตร์มีแนว <b>ASMOPSS</b> ให้เลือกในขั้นแนวข้อสอบ<br><br>
+        13) <b>ศัพท์ ป.3–ป.6</b> เลือกชั้นแล้วทำ 40/60/80 ข้อ ส่วน <b>บทเรียน</b> เลือกเรื่อง กด 📖 อ่านบทเรียน แล้วทำแบบทดสอบเรื่องละ 40/60 ข้อ · คณิตศาสตร์มีแนว <b>ASMOPSS</b> ให้เลือกในขั้นแนวข้อสอบ<br>
+        14) เมนู <b>น้องฌอห์น</b> ฝึกคำศัพท์การบ้านจากโรงเรียน เลือกหมวดคำ แล้วเลือกแปลความหมาย หาคำอังกฤษ สะกดคำ ฟังแล้วเลือก หรือฝึกพิมพ์<br><br>
         <small>หมายเหตุ: คะแนนเสียงวัดจากความตรงของข้อความที่เบราว์เซอร์รู้จำ ส่วนข้อสอบเป็นแบบฝึกที่จัดทำขึ้นเพื่อเตรียมตัว ไม่ใช่ข้อสอบทางการของสถานศึกษาหรือเจ้าของสนามสอบ</small>
       </div>
     </div>
@@ -1854,6 +1912,8 @@
 <script src="data/english-lessons/06-sentences.js"></script>
 <script src="data/english-study.js"></script>
 <script src="data/asmopss-bank.js"></script>
+<script src="data/john-homework.js"></script>
+<script src="data/john-study.js"></script>
 <script>
 (() => {
   const $ = s => document.querySelector(s);
@@ -3227,7 +3287,7 @@
     return result;
   }
 
-  const STUDY_QUIZ_TYPES = ['english_vocab','english_lessons'];
+  const STUDY_QUIZ_TYPES = ['english_vocab','english_lessons','john_homework'];
   function isQuizType(value=$('#contentType').value){
     return value === 'english_quiz' || value === 'math_quiz' || STUDY_QUIZ_TYPES.includes(value);
   }
@@ -3248,7 +3308,7 @@
     state.quizLocked = false;
     state.level = state.quizIndex + 1;
     ui.quizPanel.dataset.questionType = item.questionType === 'word_problem' ? 'word_problem' : 'skill';
-    const eyebrow = {english_quiz:'ENGLISH EXAM',english_vocab:'VOCABULARY TEST',english_lessons:'ENGLISH LESSON',math_quiz:'MATH EXAM'}[state.contentType] || 'EXAM';
+    const eyebrow = {english_quiz:'ENGLISH EXAM',english_vocab:'VOCABULARY TEST',english_lessons:'ENGLISH LESSON',john_homework:'JOHN HOMEWORK',math_quiz:'MATH EXAM'}[state.contentType] || 'EXAM';
     ui.quizEyebrow.textContent = `${eyebrow} // ${item.category}`;
     ui.quizTitle.textContent = state.quizTitle;
     ui.quizCurrent.textContent = state.quizIndex + 1;
@@ -3257,10 +3317,14 @@
     ui.quizQuestion.textContent = item.question;
     ui.quizAnswers.innerHTML = item.choices.map((choice,index) => `<button class="quizAnswer" type="button" data-answer-index="${index}"><span>${String.fromCharCode(65+index)}</span>${escapeHTML(choice)}</button>`).join('');
     // แบบทดสอบคำศัพท์ถามความหมายโดยตรง จึงไม่แสดงคำแปลแบบชี้แล้วเห็น
-    if(state.contentType !== 'english_vocab'){
+    if(state.contentType !== 'english_vocab' && state.contentType !== 'john_homework'){
       applyGloss(ui.quizQuestion);
       applyGloss(ui.quizAnswers);
     }
+    const speakButton = $('#quizSpeakBtn');
+    speakButton.hidden = !item.speak;
+    speakButton.onclick = () => speakTranslation(item.speak,'en',true);
+    if(item.speak) setTimeout(() => { if(state.quizItems[state.quizIndex] === item) speakTranslation(item.speak,'en',true); },250);
     ui.quizFeedback.className = 'quizFeedback';
     ui.quizFeedback.textContent = englishExam ? 'Choose the best answer.' : studyMode ? 'เลือกคำตอบที่ถูกต้องที่สุด · Choose the best answer.' : 'เลือกคำตอบที่ถูกต้องที่สุด';
     ui.quizNextBtn.hidden = true;
@@ -3356,6 +3420,23 @@
       });
       state.quizItems = picked.map(reshuffleChoices);
       state.quizTitle = `${study?.labels.vocab[state.quizLevel] || 'คำศัพท์'} · ${state.quizItems.length} ข้อ`;
+    }else if(contentType === 'john_homework'){
+      const john = window.AR_JOHN_STUDY;
+      const group = $('#johnGroup').value || 'all', activity = $('#johnActivity').value;
+      state.quizLevel = `john:${group}`;
+      state.quizTrack = activity;
+      const count = Number($('#johnQuizCount').value);
+      const pool = john ? john.itemsFor(john.sets[0].id,group,activity,'speechSynthesis' in window) : [];
+      // หมวดเล็กมีไม่ถึงจำนวนข้อที่เลือก จึงวนทวนซ้ำ โดยไม่ให้คำเดิมติดกัน
+      const picked = [];
+      while(pool.length && picked.length < count){
+        const round = shuffleQuiz(pool);
+        if(picked.length && round.length > 1 && round[0].word === picked[picked.length-1].word) round.push(round.shift());
+        picked.push(...round.slice(0,count-picked.length));
+      }
+      state.quizItems = picked.map(reshuffleChoices);
+      const groupInfo = john?.sets[0].groups.find(item => item.id === group);
+      state.quizTitle = `น้องฌอห์น · ${groupInfo?.title || ''} · ${john?.activities[activity] || ''} · ${state.quizItems.length} ข้อ`;
     }else if(contentType === 'english_lessons'){
       const study = window.AR_ENGLISH_STUDY;
       const topic = study?.topics.find(item => item.id === $('#lessonTopic').value);
@@ -3511,8 +3592,8 @@
   const missionConfig = document.querySelector('.missionConfig');
   const missionLaunch = document.querySelector('.missionLaunch');
   const orbitDrillHead = $('#orbitDrillHead');
-  const orbitalGroups = [...document.querySelectorAll('.contentModeGrid,.englishExamGrid,.vocabGradeGrid,.quizGradeGrid,.quizTrackGrid,.quizCountGrid,.learningPathGrid,.tenseGrid,#settingsPanelLanguage .choiceGrid,#settingsPanelDuration .choiceGrid,#settingsPanelSpeech .choiceGrid,.themePreview')];
-  const menuLabels = {english:'ภาษาอังกฤษ',math:'คณิตศาสตร์',typing:'ฝึกพิมพ์',power:'ชุดพลัง'};
+  const orbitalGroups = [...document.querySelectorAll('.contentModeGrid,.englishExamGrid,.vocabGradeGrid,.johnActivityGrid,.quizGradeGrid,.quizTrackGrid,.quizCountGrid,.learningPathGrid,.tenseGrid,#settingsPanelLanguage .choiceGrid,#settingsPanelDuration .choiceGrid,#settingsPanelSpeech .choiceGrid,.themePreview')];
+  const menuLabels = {english:'ภาษาอังกฤษ',math:'คณิตศาสตร์',typing:'ฝึกพิมพ์',power:'ชุดพลัง',john:'น้องฌอห์น'};
   const orbitFlows = {
     english:[
       {panel:'settingsPanelContent',group:'#settingsPanelContent .contentModeGrid',accepts:['contentType'],title:'เลือกรูปแบบภาษาอังกฤษ'},
@@ -3530,6 +3611,11 @@
       {panel:'settingsPanelLanguage',group:'#settingsPanelLanguage .choiceGrid',accepts:['language'],title:'เลือกภาษาเป้าหมาย'},
       {panel:'settingsPanelDuration',group:'#settingsPanelDuration .choiceGrid',accepts:['duration'],title:'เลือกเวลาเล่น'},
       {panel:'settingsPanelSpeech',group:'#settingsPanelSpeech .choiceGrid',accepts:['speechPractice'],title:'เลือกโหมดออกเสียง',final:true}
+    ],
+    john:[
+      {panel:'johnField',group:'#johnField .quizOptionGroup:nth-child(1) .choiceGrid',accepts:['johnGroup'],title:'น้องฌอห์น · เลือกหมวดคำศัพท์'},
+      {panel:'johnField',group:'#johnField .quizOptionGroup:nth-child(2) .choiceGrid',accepts:['johnActivity'],title:'เลือกกิจกรรม'},
+      {panel:()=>$('#johnActivity').value === 'typing' ? 'settingsPanelDuration' : 'johnField',group:()=>$('#johnActivity').value === 'typing' ? '#settingsPanelDuration .choiceGrid' : '#johnField .quizOptionGroup:nth-child(3) .choiceGrid',accepts:['johnQuizCount','duration'],title:()=>$('#johnActivity').value === 'typing' ? 'เลือกเวลาเล่น' : 'เลือกจำนวนข้อ',final:true}
     ],
     power:[
       {panel:'settingsPanelTheme',group:'#settingsPanelTheme .themePreview',accepts:['heroTheme'],title:'เลือกชุดพลัง AR',final:true}
@@ -3553,10 +3639,10 @@
   const mainTransitionMs = reducedMotion ? 0 : 330;
   const stageTransitionMs = reducedMotion ? 0 : 210;
   const menuColorMap = {
-    english:'75,234,255', math:'255,190,73', typing:'181,106,255', power:'255,88,132'
+    english:'75,234,255', math:'255,190,73', typing:'181,106,255', power:'255,88,132', john:'118,255,154'
   };
   const holoStatusMap = {
-    english:'LINGUISTIC MATRIX', math:'QUANTUM LOGIC', typing:'MOTOR SYNC', power:'ARMOR LINK'
+    english:'LINGUISTIC MATRIX', math:'QUANTUM LOGIC', typing:'MOTOR SYNC', power:'ARMOR LINK', john:'HOMEWORK MODE'
   };
 
   function playMenuTone(kind='scan'){
@@ -3795,7 +3881,7 @@
     mainModeNav.hidden = isSubView;
     missionConfig.hidden = !isSubView;
     orbitDrillHead.hidden = !isSubView;
-    document.querySelectorAll('#englishQuizField .quizOptionGroup,#englishVocabField .quizOptionGroup,#englishLessonField .quizOptionGroup,#mathQuizField .quizOptionGroup').forEach(group => group.classList.add('flowGroupHidden'));
+    document.querySelectorAll('#englishQuizField .quizOptionGroup,#englishVocabField .quizOptionGroup,#englishLessonField .quizOptionGroup,#johnField .quizOptionGroup,#mathQuizField .quizOptionGroup').forEach(group => group.classList.add('flowGroupHidden'));
     const activeGroup = isSubView && stage ? document.querySelector(stageValue(stage.group)) : null;
     activeGroup?.closest('.quizOptionGroup')?.classList.remove('flowGroupHidden');
     settingsPanels.forEach(panel => {
@@ -3829,11 +3915,11 @@
     $('#mainOrbitTitle').textContent = activeButton?.querySelector('b')?.textContent.trim() || 'ภารกิจ';
     $('#mainOrbitHint').textContent = activeButton?.querySelector('small')?.textContent.trim() || 'กำลังเชื่อมต่อภารกิจ';
     flowTransitionLocked = true;
-    if(menuName === 'english' || menuName === 'math' || menuName === 'typing'){
+    if(menuName === 'english' || menuName === 'math' || menuName === 'typing' || menuName === 'john'){
       const subject = menuName === 'math' ? 'math' : 'english';
       $('#subjectCategory').value = subject;
       syncSubjectCategory(subject);
-      const targetType = menuName === 'english' ? 'english_quiz' : menuName === 'math' ? 'math_quiz' : (isQuizType($('#contentType').value) ? 'words' : $('#contentType').value);
+      const targetType = menuName === 'john' ? 'john_homework' : menuName === 'english' ? 'english_quiz' : menuName === 'math' ? 'math_quiz' : (isQuizType($('#contentType').value) ? 'words' : $('#contentType').value);
       document.querySelector(`[data-select="contentType"] .choiceBtn[data-value="${targetType}"]`)?.click();
     }else{
       setAiBrief('เลือกชุดพลังที่ชอบ แล้วกดเริ่มด้วยชุดนี้ หรือกลับไปเปลี่ยนภาษาอังกฤษ คณิตศาสตร์ และโหมดฝึกพิมพ์ด้านบน');
@@ -3911,16 +3997,18 @@
     $('#englishQuizField').hidden = value !== 'english_quiz';
     $('#englishVocabField').hidden = value !== 'english_vocab';
     $('#englishLessonField').hidden = value !== 'english_lessons';
+    $('#johnField').hidden = value !== 'john_homework';
     $('#mathQuizField').hidden = value !== 'math_quiz';
     $('#difficultyField').hidden = tenseMode || quizMode;
     $('#settingsPanelLanguage').hidden = quizMode;
-    $('#settingsPanelDuration').hidden = quizMode;
+    $('#settingsPanelDuration').hidden = quizMode && value !== 'john_homework';
     $('#settingsPanelSpeech').hidden = quizMode;
     const briefings = {
       words:'AI จะสุ่มคำศัพท์ตามระดับ และวางแผนทบทวนคำที่คุณยังจำไม่แม่น',
       exam:'เปิดคลังศัพท์ TOEFL · TOEIC · IELTS · KKU-AELT พร้อมติดตามความแม่นยำ',
       conversations:'ฝึกประโยคสนทนาที่ใช้จริง พิมพ์ให้ถูก แล้วพูดตามเพื่อรับคะแนนเสียง',
       tenses:'เลือกหนึ่งใน 12 Tenses แล้วฝึกจากสถานการณ์ชีวิตประจำวัน Tense ละ 300 ประโยค',
+      john_homework:'การบ้านน้องฌอห์น: เลือกหมวดคำจากใบงานโรงเรียน แล้วฝึกแปลความหมาย หาคำอังกฤษ สะกดคำ ฟังเสียง หรือพิมพ์คำ ทำซ้ำได้ทุกวัน',
       english_vocab:'แบบทดสอบคำศัพท์ ป.3–ป.6 แยกตามชั้น ทั้งแปลความหมาย บอกคำภาษาอังกฤษ และเติมคำในประโยค เลือกทำได้ 40, 60 หรือ 80 ข้อ',
       english_lessons:'เลือกเรื่องที่อยากเรียน อ่านบทเรียนภาษาไทยพร้อมตัวอย่าง แล้วทำแบบทดสอบเรื่องละ 40–60 ข้อ มีเฉลยอธิบายทุกข้อ',
       english_quiz:'ข้อสอบภาษาอังกฤษล้วน 10 ชุด ชุดละ 500 ข้อ ครบ Grammar, Reading, Usage, Conversation และรูปแบบเฉพาะของแต่ละสนามสอบ',
@@ -3930,6 +4018,7 @@
     const launch = $('#startBtn');
     launch.querySelector('span').textContent = quizMode ? 'เริ่มทำข้อสอบกับ AI' : 'เริ่มภารกิจกับ AI';
     launch.querySelector('b').textContent = quizMode ? 'START EXAM' : 'INITIALIZE';
+    if(value === 'john_homework') updateJohnLaunch();
     refreshMainMenuPanels();
   }
   const learningPathPresets = {
@@ -4010,6 +4099,9 @@
   function openLessonReader(topicId=$('#lessonTopic').value){
     const topic = lessonTopicById(topicId);
     if(!topic) return;
+    lessonReaderMode = 'lesson';
+    $('#lessonReaderStart').hidden = false;
+    $('#lessonReaderBack').textContent = '← กลับไปเลือกเรื่อง';
     $('#lessonReaderEyebrow').textContent = `ENGLISH LESSON · ${topic.groupLabel} · ${topic.grade}`;
     $('#lessonReaderTitle').textContent = topic.title;
     $('#lessonReaderSub').textContent = topic.titleEn;
@@ -4022,7 +4114,8 @@
   }
   function closeLessonReader(){
     $('#lessonReader').style.display = 'none';
-    $('#lessonReadBtn')?.focus();
+    if('speechSynthesis' in window) speechSynthesis.cancel();
+    (lessonReaderMode === 'john' ? $('#johnWordsBtn') : $('#lessonReadBtn'))?.focus();
   }
   buildLessonTopicChoices();
   updateLessonBrief();
@@ -4031,7 +4124,7 @@
   $('#closeLessonReader').addEventListener('click',closeLessonReader);
   $('#lessonReaderBack').addEventListener('click',() => {
     closeLessonReader();
-    if(orbitView === 'sub' && activeMainMenu === 'english' && activeFlowIndex > 0) goBackOrbit();
+    if(lessonReaderMode === 'lesson' && orbitView === 'sub' && activeMainMenu === 'english' && activeFlowIndex > 0) goBackOrbit();
   });
   $('#lessonReaderStart').addEventListener('click',() => {
     $('#lessonReader').style.display = 'none';
@@ -4039,6 +4132,71 @@
     startQuiz();
   });
   $('#lessonReader').addEventListener('click',event => { if(event.target.id === 'lessonReader') closeLessonReader(); });
+
+  /* ---------- การบ้านน้องฌอห์น ---------- */
+  const johnStudy = window.AR_JOHN_STUDY;
+  let lessonReaderMode = 'lesson';
+  function updateJohnLaunch(){
+    const launch = $('#startBtn');
+    const typing = $('#johnActivity').value === 'typing';
+    launch.querySelector('span').textContent = typing ? 'เริ่มฝึกพิมพ์คำศัพท์' : 'เริ่มทำแบบฝึกหัด';
+    launch.querySelector('b').textContent = typing ? 'TYPE WORDS' : 'START HOMEWORK';
+  }
+  function buildJohnChoices(){
+    const grid = $('#johnGroupGrid'), select = $('#johnGroup');
+    if(!grid || !select) return;
+    if(!johnStudy){ $('#mainMenuJohn').hidden = true; return; }
+    const set = johnStudy.sets[0];
+    $('#johnSetTitle').textContent = `${set.title} · ${set.titleTh}`;
+    grid.innerHTML = set.groups.map((group,index) => `<button type="button" class="choiceBtn${index === 0 ? ' active' : ''}" data-value="${escapeHTML(group.id)}" aria-pressed="${index === 0}"><span class="choiceIcon">${escapeHTML(group.icon)}</span><span><b>${escapeHTML(group.title)}</b><small>${escapeHTML(group.titleEn)} · ${group.wordCount} คำ</small></span></button>`).join('');
+    select.innerHTML = set.groups.map((group,index) => `<option value="${escapeHTML(group.id)}"${index === 0 ? ' selected' : ''}>${escapeHTML(group.title)}</option>`).join('');
+  }
+  function johnWordHTML(word){
+    const label = escapeHTML(word.en);
+    if(!word.pattern) return label;
+    const position = word.en.lastIndexOf(word.pattern);
+    if(position < 0) return label;
+    return `${escapeHTML(word.en.slice(0,position))}<mark>${escapeHTML(word.pattern)}</mark>${escapeHTML(word.en.slice(position + word.pattern.length))}`;
+  }
+  function openJohnWords(){
+    if(!johnStudy) return;
+    const set = johnStudy.sets[0];
+    lessonReaderMode = 'john';
+    $('#lessonReaderEyebrow').textContent = `HOMEWORK WORDS · ${set.title}`;
+    $('#lessonReaderTitle').textContent = 'คำศัพท์การบ้านน้องฌอห์น';
+    $('#lessonReaderSub').textContent = `${set.titleTh} · ${set.words.length} คำ · กด 🔊 เพื่อฟังเสียง`;
+    const sections = set.groups.filter(group => group.id !== 'all').map((group,index) => {
+      const words = set.words.filter(word => word.group === group.id);
+      const rows = words.map(word => `<tr><td>${word.number}</td><td><b lang="en">${johnWordHTML(word)}</b>${word.noteTh ? ` <small>(${escapeHTML(word.noteTh)})</small>` : ''}</td><td>${escapeHTML(word.th)}</td><td><button type="button" class="johnSay" data-say="${escapeHTML(word.en)}" aria-label="ฟังเสียง ${escapeHTML(word.en)}">🔊</button></td></tr>`).join('');
+      return `<section class="lessonSection"><h3><span class="lessonNum">${String(index+1).padStart(2,'0')}</span><span>${escapeHTML(group.title)} · ${escapeHTML(group.titleEn)}</span></h3><div class="lessonTableWrap"><table class="lessonTable johnWordTable"><thead><tr><th>#</th><th>English</th><th>คำแปล</th><th>ฟัง</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+    }).join('');
+    $('#lessonReaderBody').innerHTML = `<p class="lessonSummary">ตัวอักษรสีแดงคือเสียงที่ครูให้สังเกต ลองอ่านออกเสียงตาม แล้วกลับไปเลือกกิจกรรมฝึก</p>${sections}`;
+    $('#lessonReaderBody').scrollTop = 0;
+    $('#lessonReaderStart').hidden = true;
+    $('#lessonReaderBack').textContent = '← กลับไปเลือกหมวดคำ';
+    $('#lessonReader').style.display = 'grid';
+    setTimeout(() => $('#closeLessonReader').focus(),40);
+  }
+  function startJohnTyping(){
+    if(!johnStudy) return;
+    const words = johnStudy.wordsFor(johnStudy.sets[0].id,$('#johnGroup').value || 'all');
+    const seen = new Set();
+    const pool = words.filter(word => !seen.has(word.en) && seen.add(word.en)).map(word => ({th:word.th,en:word.en,reviewKey:`word|${word.en}`}));
+    if(!pool.length) return;
+    // ให้น้องเห็นคำภาษาอังกฤษแล้วพิมพ์ตาม โดยไม่เปลี่ยนค่าที่ตั้งไว้ในโหมดฝึกพิมพ์
+    const languageSelect = $('#language');
+    const previous = languageSelect.value;
+    languageSelect.value = 'en';
+    startGame(false,pool);
+    languageSelect.value = previous;
+  }
+  buildJohnChoices();
+  $('#johnWordsBtn').addEventListener('click',openJohnWords);
+  $('#johnActivity').addEventListener('change',updateJohnLaunch);
+  $('#lessonReaderBody').addEventListener('click',event => {
+    const button = event.target.closest('[data-say]');
+    if(button) speakTranslation(button.dataset.say,'en',true);
+  });
 
   document.querySelectorAll('.choiceGrid[data-select]').forEach(group => {
     const select = document.getElementById(group.dataset.select);
@@ -4144,7 +4302,10 @@
   layoutOrbitalGroups();
   activateMainMenu('english',false,false);
 
-  $('#startBtn').onclick = () => isQuizType() ? startQuiz() : startGame(false);
+  $('#startBtn').onclick = () => {
+    if($('#contentType').value === 'john_homework' && $('#johnActivity').value === 'typing') return startJohnTyping();
+    return isQuizType() ? startQuiz() : startGame(false);
+  };
   $('#demoBtn').onclick = () => startGame(true);
   ui.quizAnswers.addEventListener('click',event => {
     const button = event.target.closest('.quizAnswer');
